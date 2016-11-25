@@ -1,0 +1,1 @@
+![structured programming](https://d37djvu3ytnwxt.cloudfront.net/assets/courseware/v1/0492a4bb370a136835fb9747fcdcdbec/asset-v1:UTAustinX+UT.6.03x+1T2016+type@asset+block/Fg07_04successiveRefinement.jpg)
