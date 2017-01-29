@@ -18,7 +18,8 @@
 
 
 
-## Example
+Example
+----
 
 ```c
 void UART_Init(void){
