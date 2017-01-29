@@ -1,4 +1,4 @@
-UART Driver Initialisation
+UART initialisation
 ----
 1) Activate clock gate controls for your desired UART and GPIO ports: 
 	* UART clock gate control is under the **RCGC1** register
@@ -46,5 +46,33 @@ void UART_Init(void){
 
 
 
-UART 
+UART device driver routine (input)
 ----
+1) Check RXFE (Recievier FIFO Empty) flag under the **UARTFR** register:
+   * Keep checking RXFE until the flag is 0 (1 = Empty | 0 = Not empty)
+2) Once RXFE flag is 0 (RXFE is not empty):
+   * Read the data from **UARTDR** register (read only the first 8 bits: UARTDR&0xFF)
+   * Return the data 
+```c
+unsigned char UART_InChar(void){
+    while((UART0_FR_R&0x00000010) != 0); // Step 1
+    return((unsigned char)(UART0_DR_R&0xFF)); // Step 2
+}
+```
+
+UART device driver routine (output)
+----
+1) Check TXFF (Transmit FIFO Full) flag under the **UARTFR** register:
+   * Keep checking TXFF until the flag is 0 (1 = Full | 0 = Not full)
+2) Once TXFF flag is 0 (TXFF is not full):
+   * Write the data into the **UARTDR**'s data register
+```c
+void UART_OutChar(unsigned char data){
+    while((UART0_FR_R&UART_FR_TXFF) != 0); // Step 1
+    UART0_DR_R = data; // Step 2
+}
+```
+
+.. image:: https://d37djvu3ytnwxt.cloudfront.net/assets/courseware/v1/d76b68c20edca14b980a6b5ca72eac0c/asset-v1:UTAustinX+UT.6.03x+1T2016+type@asset+block/Fig04_34_UARTFlowcharts.jpg 
+   :height: 100px
+   :width: 200px
