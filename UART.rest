@@ -74,5 +74,3 @@ void UART_OutChar(unsigned char data){
 ```
 
 .. image:: https://d37djvu3ytnwxt.cloudfront.net/assets/courseware/v1/d76b68c20edca14b980a6b5ca72eac0c/asset-v1:UTAustinX+UT.6.03x+1T2016+type@asset+block/Fig04_34_UARTFlowcharts.jpg 
-   :height: 100px
-   :width: 200px
