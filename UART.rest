@@ -1,15 +1,15 @@
-
-
-1) Select which which UART port to use: 
-	* Activate the clock gate control for your desired UART under **RCGC1** 
-	* Activate the clock gate control for your desired UART-GPIO under **RCGC2** 
+Initialisation
+----
+1) Activate clock gate controls for your desired UART and GPIO: 
+	* UART is under **RCGC1** 
+	* GPIO under **RCGC2** 
 
 2) Configure the following UART Registers:
-	* You must **disable** the UART module first under **UARTCTL** > **UARTEN** before you configure the following registers:
+	*  Disable the UART module first under **UARTCTL** > **UARTEN** before you configure the following registers:
 		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
-			* ```IBRD = int(50,000,000 / (16 * 115,200)) = int(27.1267)```
-		* UARTFBRD = (UARTIBRD's 0.0nth * 64 + 0.5)
-			* ```FBRD = int(0.1267 * 64 + 0.5) = 8 ```	  
+			* ```ie: (50,000,000 / (16 * 115,200)) = (27.1267)```
+		* UARTFBRD = (**UARTIBRD's 0.0-nth remainder** * 64 + 0.5)
+			* ```ie: (0.1267 * 64 + 0.5) = 8 ```	  
 		
 		
 
@@ -39,7 +39,3 @@ void UART_Init(void){
   GPIO_PORTA_AMSEL_R &= ~0x03;          // disable analog functionality on PA
 }
 ```
-
-
-
-
