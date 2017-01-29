@@ -1,8 +1,8 @@
 UART Driver Initialisation
 ----
 1) Activate clock gate controls for your desired UART and GPIO ports: 
-	* UART is under **RCGC1** 
-	* GPIO under **RCGC2** 
+	* UART clock gate control register is under **RCGC1** 
+	* GPIO clock gate control register is under **RCGC2** 
 
 2) Configure the UART registers:
 	* Disable the UART module using **UARTEN** under **UARTCTL**
