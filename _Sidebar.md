@@ -1,4 +1,5 @@
 **TM4C123G** [(datasheet)](http://www.ti.com/lit/ds/spms376e/spms376e.pdf)
 * Port Configuration
  * GPIO(#)
+ * Systick(#)
  * [UART](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/UART)
