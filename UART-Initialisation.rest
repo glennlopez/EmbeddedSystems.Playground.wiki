@@ -1,3 +1,5 @@
+
+
 1) Select which which UART port to use: 
 	* Activate the clock gate control for your desired UART under **RCGC1** 
 	* Activate the clock gate control for your desired UART-GPIO under **RCGC2** 
@@ -16,7 +18,7 @@
 
 
 
-**Example:**
+## Example
 
 ```c
 void UART_Init(void){
@@ -36,3 +38,7 @@ void UART_Init(void){
   GPIO_PORTA_AMSEL_R &= ~0x03;          // disable analog functionality on PA
 }
 ```
+
+
+
+
