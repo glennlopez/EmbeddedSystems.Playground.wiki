@@ -1,10 +1,15 @@
-1) Set which which UART port to use: 
-	* Enable the clock gate control for your desired UART under **RCGC1** 
-	* **Base address:** 0x400F.E000 | **Offset:** 0x104  
+1) Select which which UART port to use: 
+	* Activate the clock gate control for your desired UART under **RCGC1** 
+	* Activate the clock gate control for your desired UART-GPIO under **RCGC2** 
 
-2) Configure the following UART module:
-	* Set bit 0 under **UARTCTL**
-	* **Offset** 0x030
+2) Configure the following UART Registers:
+	* You must **disable** the UART module first under **UARTCTL** > **UARTEN** before you configure the following registers:
+		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
+			* ```IBRD = int(50,000,000 / (16 * 115,200)) = int(27.1267)```
+		* UARTFBRD = (UARTIBRD's 0.0nth * 64 + 0.5)
+			* ```FBRD = int(0.1267 * 64 + 0.5) = 8 ```	  
+		
+		
 
 3)
 
