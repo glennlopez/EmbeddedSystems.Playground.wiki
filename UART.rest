@@ -4,7 +4,7 @@ UART Driver Initialisation
 	* UART is under **RCGC1** 
 	* GPIO under **RCGC2** 
 
-2) Configure the UART:
+2) Configure the UART registers:
 	* Disable the UART module using **UARTEN** under **UARTCTL**
 	* Calculate/Set the Baud Rate's Integer and Fractional value:
 		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
@@ -16,7 +16,7 @@ UART Driver Initialisation
 	* Re-enable the UART module using **UARTEN** under **UARTCTL**
 		
 
-3) Configure the GPIO:
+3) Configure the GPIO registers:
 	* Enable Alternative Function for UART's TX and RX under **GPIOAFSEL**
 	* Enable Digital Pins for UART's TX and RX under **GPIODEN**
 	* Configure which bits in **GPIOPCTL** should be the alternative function
