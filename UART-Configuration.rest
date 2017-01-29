@@ -1,10 +1,15 @@
 1) Set which which UART port to use: 
-	* Enable the clock gate control for your desired UART under **Register 135** 
-	* **Base:** 0x400F.E000 | **Offset:** 0x104  
+	* Enable the clock gate control for your desired UART under **RCGC1** 
+	* **Base address:** 0x400F.E000 | **Offset:** 0x104  
 
-2) Configure the following UART registers:
+2) Configure the following UART module:
+	* Set bit 0 under **UARTCTL**
+	* **Offset** 0x030
 
 3)
+
+
+
 
 **Example:**
 
