@@ -1,1 +1,1 @@
-**Note: **This wiki will be refined as soon as I am finished the whole course. For now, this random mess will suffice, acting as a placeholder for the intended content.
+**Note:** The guides in these wiki's are quick reference guides I made for myself and should not be used as tutorial material. Its here to remind me how to do things should I forget how to do them.
