@@ -1,27 +1,30 @@
-Initialisation
+UART Driver Initialisation
 ----
 1) Activate clock gate controls for your desired UART and GPIO: 
 	* UART is under **RCGC1** 
 	* GPIO under **RCGC2** 
 
 2) Configure the following UART Registers:
-	* Disable the UART module under using **UARTEN** under  **UARTCTL**
-	* Configure the Baud Rate:
+	* Disable the UART module using **UARTEN** under **UARTCTL**
+	* Set the Baud Rate:
 		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
 			* ```ie: (50,000,000 / (16 * 115,200)) = (27.1267) = 27```
-		* UARTFBRD = (**UARTIBRD's 0.0-nth remainder** * 64 + 0.5)
+		* UARTFBRD = (**UARTIBRD's -nth remainder** * 64 + 0.5)
 			* ```ie: (0.1267 * 64 + 0.5) = 8 ```	  
 	* Set the number of bits to be transmited using **WLEN**(6:5) under **UARTLCRH**
 	* Enable FIFO using **FEN**(4) under **UARTLCRH**
 	* Enable the UART module under using **UARTEN** under **UARTCTL**
 		
 
-3)
+3) Configure the following GPIO Registers:
+	* Enable Alternative Function for UART TX and RX under **GPIOAFSEL**
+	* Enable Digital Pins for UART's TX and RX under **GPIODEN**
+	* Configure which bits in **GPIOPCTL** should be the alternative function
+		* ```ie: GPIO_PORTA_PCTL_R = (GPIO_PORTA_PCTL_R&0xFFFFFF00)+0x00000011; ```	  
+	* Disable analog functionality on TX and RX bits under **GPIOAMSEL**
 
 
-
-
-Example
+Example Code 
 ----
 
 ```c
@@ -42,5 +45,6 @@ void UART_Init(void){
   GPIO_PORTA_AMSEL_R &= ~0x03;          // disable analog functionality on PA
 }
 ```
+
 
 
