@@ -1,10 +1,10 @@
 UART Driver Initialisation
 ----
-1) Activate clock gate controls for your desired UART and GPIO: 
+1) Activate clock gate controls for your UART and GPIO: 
 	* UART is under **RCGC1** 
 	* GPIO under **RCGC2** 
 
-2) Configure the following UART Registers:
+2) Configure the following UART:
 	* Disable the UART module using **UARTEN** under **UARTCTL**
 	* Set the Baud Rate:
 		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
@@ -16,7 +16,7 @@ UART Driver Initialisation
 	* Enable the UART module under using **UARTEN** under **UARTCTL**
 		
 
-3) Configure the following GPIO Registers:
+3) Configure the following GPIO:
 	* Enable Alternative Function for UART TX and RX under **GPIOAFSEL**
 	* Enable Digital Pins for UART's TX and RX under **GPIODEN**
 	* Configure which bits in **GPIOPCTL** should be the alternative function
