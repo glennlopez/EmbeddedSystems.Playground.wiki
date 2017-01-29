@@ -1,0 +1,7 @@
+1) Configure which UART port to use:
+	* Activate the clock  System control (**SYSCTL**: 0x400F.E104)'s clock gating control register  (**RCGC1_R**: 0x104) 
+	*  
+
+2)
+
+3)
