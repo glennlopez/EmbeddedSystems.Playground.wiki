@@ -1,1 +1,1 @@
-**Note:** The guides in these wiki's are quick reference guides I made for myself and should not be used as tutorial material. 
+**Note:** The guides in these wiki's are quick reference guides I made for myself and should not be used for teaching or as tutorial material without fully understanding what they are about.
