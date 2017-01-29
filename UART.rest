@@ -1,27 +1,28 @@
 UART Driver Initialisation
 ----
 1) Activate clock gate controls for your desired UART and GPIO ports: 
-	* UART clock gate control register is under **RCGC1** 
-	* GPIO clock gate control register is under **RCGC2** 
+	* UART clock gate control is under the **RCGC1** register
+	* GPIO clock gate control is under the **RCGC2** register
 
 2) Configure the UART registers:
-	* Disable the UART module using **UARTEN** under **UARTCTL**
+	* Disable the UART module using **UARTEN** under the **UARTCTL**
 	* Calculate/Set the Baud Rate's Integer and Fractional value:
 		* UARTIBRD = (Clock speed / (16 * **Desired Baud rate**)) 
 			* ```ie: (50,000,000 / (16 * 115,200)) = (27.1267) = 27```
 		* UARTFBRD = (**UARTIBRD's -nth remainder** * 64 + 0.5)
 			* ```ie: (0.1267 * 64 + 0.5) = 8 ```	  
-	* Set the number of bits to be transmited using **WLEN** under **UARTLCRH**
-	* Enable FIFO using **FEN** under **UARTLCRH**
-	* Re-enable the UART module using **UARTEN** under **UARTCTL**
+	* Set the number of bits to be transmited using **WLEN** under the **UARTLCRH** register
+	* Enable FIFO using **FEN** under the **UARTLCRH** register
+	* Re-enable the UART module using **UARTEN** under the **UARTCTL** register
 		
 
 3) Configure the GPIO registers:
-	* Enable Alternative Function for UART's TX and RX under **GPIOAFSEL**
-	* Enable Digital Pins for UART's TX and RX under **GPIODEN**
-	* Configure which bits in **GPIOPCTL** should be the alternative function
+	* Enable Alternative Function for UART's TX and RX under the **GPIOAFSEL** register
+	* Enable Digital Pins for UART's TX and RX under the **GPIODEN** register
+	* Configure which bits in the **GPIOPCTL** register need be the alternative function
 		* ```ie: GPIO_PORTA_PCTL_R = (GPIO_PORTA_PCTL_R&0xFFFFFF00)+0x00000011; ```	  
-	* Disable analog functionality on TX and RX bits under **GPIOAMSEL**
+	* Disable analog functionality on TX and RX bits under the **GPIOAMSEL** register
+<br><br>
 
 
 Example: UART Driver Initialisation
@@ -47,6 +48,8 @@ void UART_Init(void){
   GPIO_PORTA_AMSEL_R &= ~0x03;  // disable analog functionality on PA
 }
 ```
+<br><br><br><br>
 
 
-
+UART 
+----
