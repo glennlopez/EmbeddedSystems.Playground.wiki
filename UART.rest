@@ -24,7 +24,7 @@ UART Driver Initialisation
 	* Disable analog functionality on TX and RX bits under **GPIOAMSEL**
 
 
-Example Code 
+Example Code: UART Driver Initialisation
 ----
 
 ```c
