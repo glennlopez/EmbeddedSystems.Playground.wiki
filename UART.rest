@@ -22,7 +22,6 @@ UART Driver Initialisation
 	* Configure which bits in the **GPIOPCTL** register need be the alternative function
 		* ```ie: GPIO_PORTA_PCTL_R = (GPIO_PORTA_PCTL_R&0xFFFFFF00)+0x00000011; ```	  
 	* Disable analog functionality on TX and RX bits under the **GPIOAMSEL** register
-<br><br>
 
 
 Example: UART Driver Initialisation
@@ -48,7 +47,6 @@ void UART_Init(void){
   GPIO_PORTA_AMSEL_R &= ~0x03;  // disable analog functionality on PA
 }
 ```
-<br><br><br><br>
 
 
 UART 
