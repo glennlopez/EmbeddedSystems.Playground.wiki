@@ -1,1 +1,1 @@
-**Note:** The guides in these wiki's are quick reference guides I made for myself and should not be used as tutorial material. Its here to remind me how to do things should I forget how to do them.
+**Note:** The guides in these wiki's are quick reference guides I made for myself and should not be used as tutorial material. Its here to remind me how to do things and may contain shortcuts/shorthand material that only I know about.
