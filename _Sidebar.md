@@ -1,3 +1,4 @@
 **TM4C123G**
-* [Port Configuration](#)
-* [UART Configuration](#)
+* Port Configuration
+ * [GPIO](#)
+ * [UART](#)
