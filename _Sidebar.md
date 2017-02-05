@@ -4,4 +4,4 @@
  * [UART](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/UART)
 
 * Clock Configuration
- * Systick
+ * [Systick](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/SysTick)
