@@ -11,7 +11,7 @@ The example code below is a sample snippet of the address definitions used for t
 #define NVIC_ST_CTRL_ENABLE     0x00000001  // Counter mode
 #define NVIC_ST_RELOAD_M        0x00FFFFFF  // Counter load value
 ```
-
+**Video:** https://youtu.be/fMqCBMWZ0pk
 
 SysTick Initialization
 ----
@@ -26,13 +26,32 @@ void SysTick_Init(void){
 }
 ```
 
-https://youtu.be/fMqCBMWZ0pk
+SysTick "Wait" function
+----
+1) 
+
+```c
+void SysTick_Wait(unsigned long delay){
+  volatile unsigned long elapsedTime;
+  unsigned long startTime = NVIC_ST_CURRENT_R;
+  do{
+    elapsedTime = (startTime-NVIC_ST_CURRENT_R)&0x00FFFFFF;
+  }
+  while(elapsedTime <= delay);
+}
+```
+
+
 
 PLL System Clock Calculation
 ----
 1) Calculate how long it takes (in seconds) for one clock tick to decrement
     * 1 tick = (1/**System Clock**) * 10^9 nano seconds
         * example: (1/**80MHz**) * 10^9 = 12.5 nano seconds
+
+
+
+
 
 
 
