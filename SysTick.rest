@@ -1,6 +1,7 @@
 SysTick Address Definitions
 ----
-The example code below is a sample snippet of the address definitions used for the SysTick timer. Visit the **STCTRL** section of the TM4C123G datasheet for more info on the registers used for the SysTick timer.
+The code snippet below are address definitions used for the SysTick timer examples in this guide. Visit the **STCTRL** section of the TM4C123G datasheet for more info on the registers used for the SysTick timer.
+> SysTick is a timer feature that is available in all Cortex-M microcontrollers 
 ```c
 #define NVIC_ST_CTRL_R          (*((volatile unsigned long *)0xE000E010))
 #define NVIC_ST_RELOAD_R        (*((volatile unsigned long *)0xE000E014))
@@ -26,7 +27,7 @@ void SysTick_Init(void){
 }
 ```
 
-SysTick "Wait" function
+SysTick Busy-Wait function
 ----
 1) 
 
@@ -48,7 +49,6 @@ PLL System Clock Calculation
 1) Calculate how long it takes (in seconds) for one clock tick to decrement
     * 1 tick = (1/**System Clock**) * 10^9 nano seconds
         * example: (1/**80MHz**) * 10^9 = 12.5 nano seconds
-
 
 
 
