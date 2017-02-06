@@ -1,7 +1,8 @@
 SysTick Address Definitions
 ----
 The code snippet below are address definitions used for the SysTick timer examples in this quick start guide. Visit the **STCTRL**, **STRELOAD**, and the **STCURRENT** section of the TM4C123G datasheet for more info on the registers used for the SysTick timer.
-> SysTick is a timer/counter feature available on all Cortex-M microcontrollers 
+
+SysTick is a timer/counter feature available on all Cortex-M microcontrollers 
 
 * **SysTick Base Address:** 0xE000.E000 
     * **STCTRL** offset: 0x010
