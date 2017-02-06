@@ -21,13 +21,13 @@ SysTick Initialization
 ----
 1) Clear the enable bit in the **STCTRL** register to turn off SysTick during initialization:
     * ``` NVIC_ST_CTRL_R = 0x00; ```
-2) Set the reload (**STRELOAD**) register to your desired specifications (in this example, I set the reload value to its maximum value):
+2) Set the reload (**STRELOAD**) register to your desired specifications (this value gets passed/copied to STCURRENT when STCURRENT's value is fully decremented to 0). Setting the STRELOAD value to its maximum value allows it to behave like a clock:
     * ``` NVIC_ST_RELOAD_R = 0x00FFFFFF ```
 
-3) Write any value to the **STCURRENT** register to clear the counter:
+3) Write any value to the **STCURRENT** register to clear the counter (this value is decremented once every bus cycle):
     * ```  NVIC_ST_CURRENT_R = 0; ```
 
-4) Write to your desired mode in the **STCTRL** register. In this example I will set **[CLK_SRC]** = 1 so the counter runs off the 16Mhz system clock, and set **[ENABLE]** = 1 to enable the SysTick.
+4) Write to your desired specification in the **STCTRL** register (check datasheet). In this example I will set **[CLK_SRC]** = 1 so the counter runs off the 16Mhz system clock, and set **[ENABLE]** = 1 to enable the SysTick.
     *  ``` NVIC_ST_CTRL_R = 0x01 + 0x04; ``` or ``` NVIC_ST_CTRL_R = 0x05; ``` 
 
 ```c
@@ -38,6 +38,18 @@ void SysTick_Init(void){
   NVIC_ST_CTRL_R = 0x01 + 0x04;			// enable SysTick with core clock
 }
 ```
+
+
+Using SysTick to Determine Time
+----
+**Note:** When measuring elapse time with SysTick, the system can only be acurate as long as the elapse time is less than 0.209 seconds (at **80MHz**), 1.05 seconds (at **16MHz**), and 0.336 seconds (at **50MHz**). Acuracy can be calculated by: 2^24 * 12.5ns (at 80MHz).
+
+1) Calculate how long it would take (in seconds) for the value of **STCURRENT** to decrement once every bus cycle.
+    * 1 tick = (1/**System Clock**) * 10^9 nano seconds
+        * PLL activated: (1/**80MHz**) * 10^9 = 12.5 nano seconds
+        * PLL not activated: (1/**16MHz**) * 10^9 = 62.5 nano seconds
+        * Core Clock: (1/**50MHz**) * 10^9 = 20 nano seconds
+
 
 SysTick Busy-Wait function
 ----
@@ -53,13 +65,3 @@ void SysTick_Wait(unsigned long delay){
   while(elapsedTime <= delay);
 }
 ```
-
-
-
-PLL System Clock Calculation
-----
-1) Calculate how long it takes (in seconds) for one clock tick to decrement
-    * 1 tick = (1/**System Clock**) * 10^9 nano seconds
-        * example: (1/**80MHz**) * 10^9 = 12.5 nano seconds
-
-
