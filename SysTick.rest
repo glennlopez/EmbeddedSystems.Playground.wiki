@@ -1,6 +1,6 @@
 SysTick Address Definitions
 ----
-The code snippet below are address definitions used for the SysTick timer examples in this quick start guide. Visit the **STCTRL**, **STRELOAD**, and the **STCURRENT** section of the TM4C123G datasheet for more info on the registers used for the SysTick timer.
+The code snippet below are address definitions used for the SysTick examples in this guide. Visit the **STCTRL**, **STRELOAD**, and the **STCURRENT** section of the TM4C123G datasheet for more info.
 
  SysTick is a timer/counter feature available on all Cortex-M microcontrollers 
 
@@ -14,30 +14,28 @@ The code snippet below are address definitions used for the SysTick timer exampl
 #define NVIC_ST_CURRENT_R       (*((volatile unsigned long *)0xE000E018))
 
 #define NVIC_ST_CTRL_COUNT      0x00010000  // Count flag
-#define NVIC_ST_CTRL_CLK_SRC    0x00000004  // Clock Source
 #define NVIC_ST_CTRL_INTEN      0x00000002  // Interrupt enable
-#define NVIC_ST_CTRL_ENABLE     0x00000001  // Counter mode
 ```
 
 SysTick Initialization
 ----
 1) Clear the enable bit in the **STCTRL** register to turn off SysTick during initialization:
-    * ``` NVIC_ST_CTRL_R = 0; ```
+    * ``` NVIC_ST_CTRL_R = 0x00; ```
 2) Set the reload (**STRELOAD**) register to your desired specifications (in this example, I set the reload value to its maximum value):
     * ``` NVIC_ST_RELOAD_R = 0x00FFFFFF ```
 
 3) Write any value to the **STCURRENT** register to clear the counter:
     * ```  NVIC_ST_CURRENT_R = 0; ```
 
-4) Write to your desired mode in the **STCTRL** register. In this example I will set bit **2[CLK_SRC]** = 1 so the counter runs off the 16Mhz system clock, and set bit **0[ENABLE]** = 1 to enable the SysTick.
-    * ```   NVIC_ST_CTRL_R = 0x00000003; ```
+4) Write to your desired mode in the **STCTRL** register. In this example I will set **[CLK_SRC]** = 1 so the counter runs off the 16Mhz system clock, and set **[ENABLE]** = 1 to enable the SysTick.
+    *  ``` NVIC_ST_CTRL_R = 0x01 + 0x04; ``` or ``` NVIC_ST_CTRL_R = 0x05; ``` 
 
 ```c
 void SysTick_Init(void){
-  NVIC_ST_CTRL_R = 0;               // Disable SysTick during setup
-  NVIC_ST_RELOAD_R = 0x00FFFFFF;	// Maximum reload value
-  NVIC_ST_CURRENT_R = 0;            // Any write to current clears it
-  NVIC_ST_CTRL_R = 0x00000003;		// Enable SysTick with core clock
+  NVIC_ST_CTRL_R = 0x00;                // disable SysTick during setup
+  NVIC_ST_RELOAD_R = 0x00FFFFFF;  		// maximum reload value
+  NVIC_ST_CURRENT_R = 0;                // any write to current clears it         
+  NVIC_ST_CTRL_R = 0x01 + 0x04;			// enable SysTick with core clock
 }
 ```
 
@@ -63,6 +61,5 @@ PLL System Clock Calculation
 1) Calculate how long it takes (in seconds) for one clock tick to decrement
     * 1 tick = (1/**System Clock**) * 10^9 nano seconds
         * example: (1/**80MHz**) * 10^9 = 12.5 nano seconds
-
 
 
