@@ -5,3 +5,4 @@
 
 * Clock Configuration
  * [Systick](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/SysTick)
+ * PLL
