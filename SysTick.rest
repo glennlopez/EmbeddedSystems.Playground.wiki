@@ -40,7 +40,7 @@ void SysTick_Init(void){
 ```
 
 
-Using SysTick to Determine Time
+Using SysTick to determine elapse Time
 ----
 **Note:** When measuring elapse time with SysTick, the system can only be acurate as long as the elapse time is less than 0.209 seconds (at **80MHz**), 1.05 seconds (at **16MHz**), and 0.336 seconds (at **50MHz**). Acuracy can be calculated by: 2^24 * 12.5ns (at 80MHz).
 
@@ -50,18 +50,69 @@ Using SysTick to Determine Time
         * PLL not activated: (1/**16MHz**) * 10^9 = 62.5 nano seconds
         * Core Clock: (1/**50MHz**) * 10^9 = 20 nano seconds
 
+2) Once we know how long 1 tick takes, we can calculate elapse time using simple math: (Last - Now)*1tick
+    * **5 ticks at 80MHz:** (0x0000.0008 - 0x0000.0003) * 12.5ns = 62.5 nano seconds
 
-SysTick Busy-Wait function
+```c
+unsigned long Now;      // 24-bit time at this call (12.5ns)
+unsigned long Last;     // 24-bit time at previous call (12.5ns)
+unsigned long Elapsed;  // 24-bit time between calls (12.5ns)
+void Action(void){      // function under test
+  Now = NVIC_ST_CURRENT_R;         // what time is it now?
+  Elapsed = (Last-Now)&0x00FFFFFF; // 24-bit difference
+  Last = Now;                      // set up for next...
+}
+```
+
+
+Using SysTick for Accurate Delays
 ----
-1) 
+Using the SysTick feature as a delay requires you to create 2 functions. The first function will be used to create a SysTick delay routine we can utilise for creating a 1ms busy-wait loop. The second function will be used to iterate the first function as per the second functions argument.
 
+1) Instantiate a variable for **elapsedTime** to store the sum of startTime and STCURRENT: 
+    * ``` volatile unsigned long elapsedTime; ```
+2) Instantiate a variable for **startTime** and set it to the curent value of the  **STCURRENT** register: 
+    * ```unsigned long startTime = NVIC_ST_CURRENT_R; ```
+
+3) Set the elapse time variable to the diffrence of the **start time** and the current value of **STCURRENT**. Be sure to mask the **STCURRENT** with 0x00FF.FFFF since we only need the first 24 bites of the register.
+    * ``` elapsedTime = (startTime - NVIC_ST_CURRENT_R) & 0x00FFFFFF; ```
+
+4) Iterate into a loop until the elapsed time meets the 'delay' parameters: 
+
+```c
+elapsedTime = (startTime - NVIC_ST_CURRENT_R) & 0x00FFFFFF;
+while(elapsedTime <= delay){
+		elapsedTime = (startTime - NVIC_ST_CURRENT_R) & 0x00FFFFFF;
+	}
+```
+Our **SysTick_Wait(** 'argument' **)** function below will be used in the next function. But first we need to calculate how many iterations our SysTick_Wait() 'argument' must take in order to delay the uC proccess for 1ms.
 ```c
 void SysTick_Wait(unsigned long delay){
   volatile unsigned long elapsedTime;
   unsigned long startTime = NVIC_ST_CURRENT_R;
-  do{
-    elapsedTime = (startTime-NVIC_ST_CURRENT_R)&0x00FFFFFF;
+	
+	elapsedTime = (startTime - NVIC_ST_CURRENT_R) & 0x00FFFFFF;
+	
+	while(elapsedTime <= delay){
+		elapsedTime = (startTime - NVIC_ST_CURRENT_R) & 0x00FFFFFF;
+	}
+}
+```
+
+5) Algebraically calculate the value for the argument that **SysTick_Wait()** must take in order to delay the proccess for 1ms: 
+    * COUNT * [(1/System Clock) * 10^9] = 1ms
+        * COUNT * [(1/80MHz) * 10^9] = 1ms
+           * COUNT * 12.5ns = 1ms
+               * COUNT = 1ms/12.5ns
+               * COUNT = (1x10^-3)/(12.5x10^-9)
+               * COUNT = 80,000 
+
+6) Create a new function that will iterate the first function as per "unsigned long delay" argument:
+```c
+void SysTick_Wait1ms(unsigned long delay){
+  unsigned long i;
+  for(i=0; i<delay; i++){
+    SysTick_Wait(50000);  // wait 1ms (assumes 50 MHz clock)
   }
-  while(elapsedTime <= delay);
 }
 ```
