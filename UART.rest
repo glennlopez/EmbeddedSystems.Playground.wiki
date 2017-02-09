@@ -62,17 +62,19 @@ void UART_Init(void){
 
 UART device driver routine (input)
 ----
-1) Check RXFE (Recievier FIFO Empty) flag under the **UARTFR** register:
-    * Keep checking RXFE until the flag is 0 (1 = Empty | 0 = Not empty)
-2) Once RXFE flag is 0 (RXFE is not empty):
-    * Read the data from **UARTDR** register (read only the first 8 bits: UARTDR&0xFF)
-    * Return the data 
 ```c
 unsigned char UART_InChar(void){
     while((UART0_FR_R&0x00000010) != 0); // Step 1
     return((unsigned char)(UART0_DR_R&0xFF)); // Step 2
 }
 ```
+1) Check RXFE (Recievier FIFO Empty) flag under the **UARTFR** register:
+    * Keep checking RXFE until the flag is 0 (1 = Empty | 0 = Not empty):
+        * ```UART0_FR_R&0x00000010``` will mask out every bit on the **UARTFR** register except RXFE
+        * ``` != 0 ``` will keep checking the **UARTFR** register until the RXFE is 1
+2) Once RXFE flag is 0 (RXFE is not empty):
+    * Read the data from **UARTDR** register (read only the first 8 bits: UARTDR&0xFF)
+    * Return the data 
 
 UART device driver routine (output)
 ----
