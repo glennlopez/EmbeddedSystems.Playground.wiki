@@ -1,5 +1,5 @@
 **TM4C123G** [(datasheet)](http://www.ti.com/lit/ds/spms376e/spms376e.pdf)
-> This MCU is based on Cortex M4F and is akin to MSP432
+> TM4C123G is an MCU based on the ARM® Cortex®-M4F (akin to TI's MSP432)
 
 * Port Configuration
  * GPIO
