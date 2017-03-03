@@ -11,5 +11,5 @@
 
 * NVIC (Interrupts)
  * About NVIC
- * Edge Triggered Interrupts
+ * [Edge Triggered Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Edge-Triggered-Interrupts)
  * Periodic Systick Interrupts
