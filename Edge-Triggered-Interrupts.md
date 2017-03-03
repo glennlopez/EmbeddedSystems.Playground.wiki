@@ -97,8 +97,12 @@ c) **Setup PF4 as input**:
  * Set the 4th bit in the **GPIODEN** register to make the pin digital enabled
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
   * ```GPIO_PORTF_DEN_R  |=  0x10;```
- *  GPIO_PORTF_PCTL_R     &=  ~0x000F0000;
- *  GPIO_PORTF_AMSEL_R     =  0; 
+ * Clear bits 16-19 (PMC4) in the **GPIOPCTL** register to disable peripheral control for PF4
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioPCTL.png?raw=true)
+  * ```GPIO_PORTF_PCTL_R     &=  ~0x000F0000;```
+ * Write a 0 in the **GPIOAMSEL** register to enable the analog function isolation (disabled analog function)
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true) 
+  * ```GPIO_PORTF_AMSEL_R     =  0;``` 
  *  GPIO_PORTF_PUR_R      |=  0x10;
 
 d) **Setup PF4 as edge-trigger**:
