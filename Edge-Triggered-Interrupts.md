@@ -79,12 +79,12 @@ void EdgeCounter_Init(void){
 ```
 
 * Step (a) **Activate clock for Port F**:
- * Set bit 5 (GPIOF)
+ * Write a 1 to bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
 * Step (b) **Initialize counter**:
- *  FallingEdges   =  0;
+ *  ```FallingEdges   =  0;```
 
 * Step (c) **Setup PF4 as input**:
  *  GPIO_PORTF_DIR_R  &=  ~0x10;
