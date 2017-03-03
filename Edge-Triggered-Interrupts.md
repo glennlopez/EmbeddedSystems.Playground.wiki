@@ -1,4 +1,7 @@
 # Address definitions
+
+>**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
+
 ```c
 // NVIC Registers
 #define NVIC_EN0_R              (*((volatile unsigned long *)0xE000E100))  // IRQ 0 to 31 Set Enable Register
@@ -24,8 +27,6 @@
 // Clock Gating Registers	
 #define SYSCTL_RCGC2_R          (*((volatile unsigned long *)0x400FE108))
 ```
->**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
-
 **NVIC Base Address:** 0xE000.E000
  * Enable Offsets (pg 132)
   * **EN0:** 0x100 - Interrupt 0-31 Set Enable
