@@ -33,7 +33,7 @@
   * **PRI7:** 0x41C
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
- * Port Configuration Offsets
+ * Port Configuration Offsets (pg 657)
   * **GPIODIR:** 0x400 - Direction
   * **GPIOAFSEL:** 0x420 - Alternate Function Select
   * **GPIOPUR:** 0x510 - Pull-Up Select
@@ -42,6 +42,10 @@
   * **GPIOAMSEL:** 0x528 - Analog Mode Select
   * **GPIOPCTL:** 0x52C - Port Control
 
- * Edge Triggering Offsets
-  * asd
-
+ * Edge Triggering Offsets (pg 657)
+  * GPIOIS: 0x404 - Interrupt Sense
+  * GPIOIBE: 0x408 - Interrupt Both Edges
+  * GPIOIEV: 0x40C - Interrupt Event
+  * GPIOIM: 0x410 - Interrupt Mask
+  * GPIORIS: 0x414 - Raw Interrupt Status
+  * GPIOICR: 0x41C - Interrupt Clear
