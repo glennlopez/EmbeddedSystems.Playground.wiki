@@ -27,10 +27,10 @@
 >**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
 
 **NVIC Base Address:** 0xE000.E000
- * Enable Offsets (pg 140)
-  * **EN0:** 0x100 
- * Priority Offset (pg 150)
-  * **PRI7:** 0x41C
+ * Enable Offsets (pg 132)
+  * **EN0:** 0x100 - Interrupt 0-31 Set Enable
+ * Priority Offset (pg 132)
+  * **PRI7:** 0x41C - Interrupt 28-31 Priority
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
  * Port Configuration Offsets (pg 657)
