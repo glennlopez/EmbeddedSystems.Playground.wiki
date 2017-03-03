@@ -49,3 +49,7 @@
   * **GPIOIM:** 0x410 - Interrupt Mask
   * **GPIORIS:** 0x414 - Raw Interrupt Status
   * **GPIOICR:** 0x41C - Interrupt Clear
+
+ * Run Mode Clock Gating Control Register 2 (pg 462)
+  * Base Address: 0x400F.E000
+  * Offset: 0x108
