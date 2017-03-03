@@ -79,7 +79,9 @@ void EdgeCounter_Init(void){
 ```
 
 * Step (a) **Activate clock for Port F**:
- *  SYSCTL_RCGC2_R  |=  0x00000020;
+ * Set bit 5 (GPIOF)
+![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
+ *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
 * Step (b) **Initialize counter**:
  *  FallingEdges   =  0;
