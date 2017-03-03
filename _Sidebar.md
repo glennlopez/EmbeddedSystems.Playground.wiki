@@ -11,3 +11,5 @@
 
 * NVIC (Interrupts)
  * About NVIC
+ * Edge Triggered Interrupts
+ * Periodic Systick Interrupts
