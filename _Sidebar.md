@@ -9,7 +9,6 @@
  * [Systick](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/SysTick)
  * [PLL](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/PLL)
 
-* NVIC (Interrupts)
- * About NVIC
+* NVIC Configuration
  * [Edge Triggered Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Edge-Triggered-Interrupts)
  * Periodic Systick Interrupts
