@@ -104,7 +104,13 @@ void EdgeCounter_Init(void){
  * GPIO_PORTF_IM_R       |=  0x10; 
 
 * Step (g) **Set priority 5**
- *   NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000; 
+ * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
+ * The datasheet (pg 150) will tell us to use "Register 36: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C which is defined as **NVIC_PRI7_R**.
+ * We will write it to **INTC slot** (INTA = 28 | INTB = 29 | **INTC = 30** | INTD = 31) in Register 36.
+ ![pri7](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvicPRI.png)
+ * A priority of 5 is chosen for this example:
+  * Priority of 5 = [1][0][1][RO] = A (bit 20 is Read Only)
+ * NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000; 
 
 * Step (h) **Enable interrupt 30 in NVIC**
  * NVIC_EN0_R =  0x40000000;  
