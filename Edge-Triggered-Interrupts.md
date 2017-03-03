@@ -77,3 +77,17 @@ void EdgeCounter_Init(void){
   EnableInterrupts();           			// (i) Clears the I bit
 }
 ```
+
+* Step (a) **Activate clock for Port F**:
+ *  SYSCTL_RCGC2_R  |=  0x00000020;
+
+* Step (b) **Initialize counter**:
+ *  FallingEdges   =  0;
+
+* Step (c) **Setup PF4 as input**:
+ *  GPIO_PORTF_DIR_R  &=  ~0x10;
+ *  GPIO_PORTF_AFSEL_R  &=  ~0x10;
+ *  GPIO_PORTF_DEN_R  |=  0x10;
+ *  GPIO_PORTF_PCTL_R     &=  ~0x000F0000;
+ *  GPIO_PORTF_AMSEL_R     =  0; 
+ *  GPIO_PORTF_PUR_R      |=  0x10;
