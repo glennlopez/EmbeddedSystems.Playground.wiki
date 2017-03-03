@@ -43,9 +43,9 @@
   * **GPIOPCTL:** 0x52C - Port Control
 
  * Edge Triggering Offsets (pg 657)
-  * GPIOIS: 0x404 - Interrupt Sense
-  * GPIOIBE: 0x408 - Interrupt Both Edges
-  * GPIOIEV: 0x40C - Interrupt Event
-  * GPIOIM: 0x410 - Interrupt Mask
-  * GPIORIS: 0x414 - Raw Interrupt Status
-  * GPIOICR: 0x41C - Interrupt Clear
+  * **GPIOIS:** 0x404 - Interrupt Sense
+  * **GPIOIBE:** 0x408 - Interrupt Both Edges
+  * **GPIOIEV:** 0x40C - Interrupt Event
+  * **GPIOIM:** 0x410 - Interrupt Mask
+  * **GPIORIS:** 0x414 - Raw Interrupt Status
+  * **GPIOICR:** 0x41C - Interrupt Clear
