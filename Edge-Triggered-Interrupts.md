@@ -103,7 +103,9 @@ c) **Setup PF4 as input**:
  * Write a 0 in the **GPIOAMSEL** register to enable the analog function isolation (disabled analog function)
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true) 
   * ```GPIO_PORTF_AMSEL_R     =  0;``` 
- *  GPIO_PORTF_PUR_R      |=  0x10;
+ * Set the 4rth bit in the **GPIOPUR** register to enable a weak pull up resistor in the MCU
+
+  * ```GPIO_PORTF_PUR_R      |=  0x10;```
 
 d) **Setup PF4 as edge-trigger**:
  *  GPIO_PORTF_IS_R       &=  ~0x10;
