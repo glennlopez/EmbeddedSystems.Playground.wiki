@@ -50,6 +50,6 @@
   * **GPIORIS:** 0x414 - Raw Interrupt Status
   * **GPIOICR:** 0x41C - Interrupt Clear
 
- * Run Mode Clock Gating Control Register 2 (pg 462)
-  * Base Address: 0x400F.E000
-  * Offset: 0x108
+**System Control:** 0x400F.E000
+ * Run Mode Clock Gating Control Register 2 (pg 234 & 462)
+  * **RCGC2:** 0x108
