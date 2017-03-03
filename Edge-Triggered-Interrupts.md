@@ -1,4 +1,4 @@
-**Note:** This example illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is detected.
+**Note:** This example illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is invoked.
 
 # Edge Triggered Interrupt Address Definitions
 
