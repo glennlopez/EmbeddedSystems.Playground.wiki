@@ -91,3 +91,23 @@ void EdgeCounter_Init(void){
  *  GPIO_PORTF_PCTL_R     &=  ~0x000F0000;
  *  GPIO_PORTF_AMSEL_R     =  0; 
  *  GPIO_PORTF_PUR_R      |=  0x10;
+
+* Step (d) **Setup PF4 as edge-trigger**:
+ *  GPIO_PORTF_IS_R       &=  ~0x10;
+ *  GPIO_PORTF_IBE_R      &=  ~0x10;
+ *  GPIO_PORTF_IEV_R      &=  ~0x10;
+
+* Step (e) **Clear Flag 4**
+ * GPIO_PORTF_ICR_R       =  0x10; 
+
+* Step (f) **Arm interrupt on PF4**: 
+ * GPIO_PORTF_IM_R       |=  0x10; 
+
+* Step (g) **Set priority 5**
+ *   NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000; 
+
+* Step (h) **Enable interrupt 30 in NVIC**
+ * NVIC_EN0_R =  0x40000000;  
+
+* Step (i) **Clear the I bit**
+ *  EnableInterrupts();      
