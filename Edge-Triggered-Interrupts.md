@@ -79,34 +79,40 @@ void EdgeCounter_Init(void){
 }
 ```
 
-* Step (a) **Activate clock for Port F**:
+a) **Activate clock for Port F**:
  * Write a 1 to bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
-* Step (b) **Initialize counter**:
+b) **Initialize counter**:
  *  ```FallingEdges   =  0;```
 
-* Step (c) **Setup PF4 as input**:
- *  GPIO_PORTF_DIR_R  &=  ~0x10;
- *  GPIO_PORTF_AFSEL_R  &=  ~0x10;
- *  GPIO_PORTF_DEN_R  |=  0x10;
+c) **Setup PF4 as input**:
+ * Clear the 4th bit in the **GPIODIR** register to make it an input
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDIR.png?raw=true) 
+  * ```GPIO_PORTF_DIR_R  &=  ~0x10;```
+ * Clear the 4th bit in the **GPIOAFSEL** register to disable alternate functions
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAFSEL.png?raw=true)
+  * ```GPIO_PORTF_AFSEL_R  &=  ~0x10;```
+ * Set the 4th bit in the **GPIODEN** register to make the pin digital enabled
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
+  * ```GPIO_PORTF_DEN_R  |=  0x10;```
  *  GPIO_PORTF_PCTL_R     &=  ~0x000F0000;
  *  GPIO_PORTF_AMSEL_R     =  0; 
  *  GPIO_PORTF_PUR_R      |=  0x10;
 
-* Step (d) **Setup PF4 as edge-trigger**:
+d) **Setup PF4 as edge-trigger**:
  *  GPIO_PORTF_IS_R       &=  ~0x10;
  *  GPIO_PORTF_IBE_R      &=  ~0x10;
  *  GPIO_PORTF_IEV_R      &=  ~0x10;
 
-* Step (e) **Clear Flag 4**
+e) **Clear Flag 4**
  * GPIO_PORTF_ICR_R       =  0x10; 
 
-* Step (f) **Arm interrupt on PF4**: 
+f) **Arm interrupt on PF4**: 
  * GPIO_PORTF_IM_R       |=  0x10; 
 
-* Step (g) **Set priority 5**
+g) **Set priority 5**
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvic_GPIOPORTF.png)
  * The datasheet (pg 150) will tell us to use "Register 36: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C which is defined as **NVIC_PRI7_R**.
@@ -116,8 +122,8 @@ void EdgeCounter_Init(void){
   * Priority of 5 = [1][0][1][RO] = A (bit 20 is Read Only)
  * ```NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000;```
 
-* Step (h) **Enable interrupt 30 in NVIC**
+h) **Enable interrupt 30 in NVIC**
  * NVIC_EN0_R =  0x40000000;  
 
-* Step (i) **Clear the I bit**
+i) **Clear the I bit**
  *  EnableInterrupts();      
