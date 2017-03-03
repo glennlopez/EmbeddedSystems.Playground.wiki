@@ -1,4 +1,4 @@
-# Edge Triggered Interrupt Address
+# Address definitions
 ```c
 // NVIC Registers
 #define NVIC_EN0_R              (*((volatile unsigned long *)0xE000E100))  // IRQ 0 to 31 Set Enable Register
@@ -34,7 +34,14 @@
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
  * Port Configuration Offsets
-  * asda
+  * **GPIODIR:** 0x400 - Direction
+  * **GPIOAFSEL:** 0x420 - Alternate Function Select
+  * **GPIOPUR:** 0x510 - Pull-Up Select
+  * **GPIOPDR:** 0x514 - Pull-Down Select
+  * **GPIODEN:** 0x51C - Digital Enable
+  * **GPIOAMSEL:** 0x528 - Analog Mode Select
+  * **GPIOPCTL:** 0x52C - Port Control
+
  * Edge Triggering Offsets
   * asd
 
