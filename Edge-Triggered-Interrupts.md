@@ -1,6 +1,6 @@
 # Address definitions
 
->**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment "FallingEdges" anytime a falling edge interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
+>**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment a variable labelled "FallingEdges" anytime an interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
 
 ```c
 // NVIC Registers
@@ -55,7 +55,7 @@
  * Run Mode Clock Gating Control Register 2 (pg 234 & 462)
   * **RCGC2:** 0x108
 
-# Port Initialisation 
+# Port Initialization 
 > Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
 
 ```c
@@ -81,16 +81,16 @@ void EdgeCounter_Init(void){
 }
 ```
 
-a) **Activate clock for Port F**:
+a) **Activate the run mode clock gating control for Port F**:
  * Set bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
-b) **Initialize a counter**:
+b) **Initialize a counter variable** to store the number of times a switch on PF4 has been pressed:
  * Create a falling edges variable ```volatile unsigned long FallingEdges = 0;``` and set it to 0 
   * ```FallingEdges   =  0;```
 
-c) **Setup PF4 as digital input**:
+c) **Setup PF4 as digital input** for the switch:
  * Clear the 4th bit in the **GPIODIR** register to make it an input
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDIR.png?raw=true) 
   * ```GPIO_PORTF_DIR_R  &=  ~0x10;```
@@ -131,14 +131,14 @@ f) **Arm interrupt on PF4**:
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIM.png?raw=true)
   * ```GPIO_PORTF_IM_R |=  0x10;```
 
-g) **Set interrupt priority 5**
+g) **Setup the interrupt priority to be 5** (any priority below 5 will interrupt this interrupt, anything above 5 will be postponed/pending)
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvic_GPIOPORTF.png)
  * The datasheet (pg 150) will tell us to use "**Register 36**: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C (defined as **NVIC_PRI7_R**) to manipulate Port F's priority level.
- * To set Port F's priority, we write "5" to **INTC slot** (INTA = 28 | INTB = 29 | **INTC = 30** | INTD = 31) in **Register 36**.
+ * To set Port F's priority to 5, we write "5" to **INTC slot** (INTA = 28 | INTB = 29 | **INTC = 30** | INTD = 31) in **Register 36**.
  ![pri7](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvicPRI.png)
- * A priority of 5 is chosen for this example:
-  * Priority of 5 = [1][0][1][RO] = A (bit 20 is Read Only)
+ * 5 = [1][0][1][RO] = **A (bit 20 is Read Only)**
+  * A is used instead of 5 (0x00A0.0000) because the first bit in the 6th nibble of the long-word is RO(read only)
  * ```NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000;```
 
 h) **Enable interrupt 30 in NVIC**
