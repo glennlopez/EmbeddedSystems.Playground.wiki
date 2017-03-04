@@ -175,4 +175,7 @@ int main(void){
     WaitForInterrupt();
   }
 }
+* ```EdgeCounter_Init();``` will run the port initialization and...
+* Will loop the ```WaitForInterrupt();``` until an interrupt is invoked
+ * WaitForInterrupt() places the processor in low-power mode while it waits for an interrupt
 ```
