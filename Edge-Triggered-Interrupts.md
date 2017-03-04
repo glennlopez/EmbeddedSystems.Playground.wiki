@@ -112,10 +112,12 @@ d) **Setup PF4 as edge-trigger**:
  * Clear the 4th bit in the **GPIOIS** register to have PF4 be edge-sensitive (edge trigger)
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIS.png?raw=true)
   * ```GPIO_PORTF_IS_R       &=  ~0x10;```
- * Clear the 4th bit in the **GPIOIBE** register so we don't trigger on both the falling and rising edge; interrupt generation is controlled by the IEV
+ * Clear the 4th bit in the **GPIOIBE** register so we don't trigger on both the falling and rising edge; interrupt generation will be controlled by the IEV
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIBE.png?raw=true)
   * ```GPIO_PORTF_IBE_R      &=  ~0x10;```
- *  GPIO_PORTF_IEV_R      &=  ~0x10;
+ * Clear the 4th bit in the **GPIOIEV** register to trigger on the falling edge, similarly setting this bit to 1 will have the corresponding bit trigger on a rising edge
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIEV.png?raw=true)
+  * ```GPIO_PORTF_IEV_R      &=  ~0x10;```
 
 e) **Clear Flag 4**
  * GPIO_PORTF_ICR_R       =  0x10; 
@@ -126,8 +128,8 @@ f) **Arm interrupt on PF4**:
 g) **Set priority 5**
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvic_GPIOPORTF.png)
- * The datasheet (pg 150) will tell us to use "Register 36: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C which is defined as **NVIC_PRI7_R**.
- * We will write "5" to **INTC slot** (INTA = 28 | INTB = 29 | **INTC = 30** | INTD = 31) in Register 36.
+ * The datasheet (pg 150) will tell us to use "**Register 36**: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C (defined as **NVIC_PRI7_R**) to manipulate Port F's priority level.
+ * To set Port F's priority, we write "5" to **INTC slot** (INTA = 28 | INTB = 29 | **INTC = 30** | INTD = 31) in **Register 36**.
  ![pri7](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvicPRI.png)
  * A priority of 5 is chosen for this example:
   * Priority of 5 = [1][0][1][RO] = A (bit 20 is Read Only)
