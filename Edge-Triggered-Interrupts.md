@@ -56,9 +56,9 @@
   * **RCGC2:** 0x108
 
 # Port Initialisation 
-```c
 > Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
 
+```c
 void EdgeCounter_Init(void){                          
   SYSCTL_RCGC2_R 		|= 	0x00000020;     // (a) activate clock for port F
   FallingEdges 			 = 	0;              // (b) initialize counter
