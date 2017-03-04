@@ -1,3 +1,5 @@
+NVIC (Nested Vectored Interrupt Controller) is found in every Cortex-M based micro controller. They allow for some very flexible ISRs (rather than having polled interrupts, you may have many small ISR's each with specific sources of interrupts interrupting each other based on priority). Find out more about NVIC's at [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html)
+
 # Address definitions
 
 >**Note:** The example on this page illustrates how you can use an edge triggered interrupt to monitor/count how many times a switch (PF4) has been pressed. The example code will increment a variable labelled "FallingEdges" anytime an interrupt trigger is invoked. A breakdown of the registers used in the example is listed below.
@@ -87,7 +89,7 @@ a) **Activate the run mode clock gating control for Port F**:
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
 b) **Initialize a counter variable** to store the number of times a switch on PF4 has been pressed:
- * Create a falling edges variable ```volatile unsigned long FallingEdges = 0;``` and set it to 0 
+ * Create a falling edges variable ```volatile unsigned long FallingEdges = 0;``` outside of the initialisation function, and set it to 0 inside the initialisation function.
   * ```FallingEdges   =  0;```
 
 c) **Setup PF4 as digital input** for the switch:
