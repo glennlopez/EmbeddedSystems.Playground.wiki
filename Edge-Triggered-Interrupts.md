@@ -57,6 +57,7 @@
 
 # Port Initialisation 
 ```c
+> Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
 void EdgeCounter_Init(void){                          
   SYSCTL_RCGC2_R 		|= 	0x00000020;     // (a) activate clock for port F
   FallingEdges 			 = 	0;              // (b) initialize counter
@@ -88,7 +89,7 @@ b) **Initialize a counter**:
  * Create a falling edges variable ```volatile unsigned long FallingEdges = 0;``` and set it to 0 
   * ```FallingEdges   =  0;```
 
-c) **Setup PF4 as input**:
+c) **Setup PF4 as digital input**:
  * Clear the 4th bit in the **GPIODIR** register to make it an input
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDIR.png?raw=true) 
   * ```GPIO_PORTF_DIR_R  &=  ~0x10;```
@@ -129,7 +130,7 @@ f) **Arm interrupt on PF4**:
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIM.png?raw=true)
   * ```GPIO_PORTF_IM_R |=  0x10;```
 
-g) **Set priority 5**
+g) **Set interrupt priority 5**
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvic_GPIOPORTF.png)
  * The datasheet (pg 150) will tell us to use "**Register 36**: Interrupt 28-31 Priority **(PRI7)**, offset 0x41C" so we will write to memory address 0xE000.E41C (defined as **NVIC_PRI7_R**) to manipulate Port F's priority level.
