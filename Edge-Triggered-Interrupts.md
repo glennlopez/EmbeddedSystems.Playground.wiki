@@ -1,4 +1,4 @@
-**NVIC (Nested Vectored Interrupt Controller):** is found in every Cortex-M based micro controller. They allow for some very flexible ISRs (rather than having polled interrupts, you may have many small ISR's each with specific sources of interrupts interrupting each other based on priority). Find out more about NVIC's at [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html)
+**NVIC (Nested Vectored Interrupt Controller):** is found in every Cortex-M based micro controller. They allow for some very flexible ISRs (rather than having polled interrupts, you may have many small ISR's each with specific sources of interrupts interrupting each other based on priority). Find out more about NVIC's at [http://www.keil.com/support/man/docs/gsac/gsac_nvic.htm](http://www.keil.com/support/man/docs/gsac/gsac_nvic.htm)
 
 # Address definitions
 
@@ -153,13 +153,19 @@ h) **Enable interrupt 30 in NVIC**
 i) **Clear the I bit**
  *  EnableInterrupts();      
 
-# Interrupt Function Routine
+# Interrupt Service Routine
 ```c
 void GPIOPortF_Handler(void){
   GPIO_PORTF_ICR_R = 0x10;      // acknowledge flag4
   FallingEdges = FallingEdges + 1;
 }
 ```
+* When in the routine, we first want to acknowledge the trigger flag before doing anything else
+ * Write a 1 to the 4th bit in the **GPIOICR** register to clear the interrupt flag (acknowledge) 
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioICR.png?raw=true)
+  * ```GPIO_PORTF_ICR_R       =  0x10;```
+* The next step is to increment the counter every time we enter the ISR
+ * ```FallingEdges = FallingEdges + 1;```
 
 # Main Function Routine
 ```c
