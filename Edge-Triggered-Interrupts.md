@@ -84,6 +84,7 @@ void EdgeCounter_Init(void){
 ```
 
 a) **Activate the run mode clock gating control for Port F**:
+ * To use any of the features for a digital I/O port, we first enable its clock in the Run Mode Clock Gating Control Register 2 (RCGC2)
  * Set bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
@@ -160,7 +161,7 @@ void GPIOPortF_Handler(void){
   FallingEdges = FallingEdges + 1;
 }
 ```
-* When in the routine, we first want to acknowledge the trigger flag before doing anything else
+* When in the ISR, we first want to acknowledge the trigger flag before doing anything else
  * Write a 1 to the 4th bit in the **GPIOICR** register to clear the interrupt flag (acknowledge) 
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioICR.png?raw=true)
   * ```GPIO_PORTF_ICR_R       =  0x10;```
@@ -178,5 +179,5 @@ int main(void){
 ```
 
 * ```EdgeCounter_Init();``` will run the port initialization and...
-* Will loop the ```WaitForInterrupt();``` until an interrupt is invoked
+* loop the ```WaitForInterrupt();``` until an interrupt is invoked
  * WaitForInterrupt() places the processor in low-power mode while it waits for an interrupt
