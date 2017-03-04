@@ -120,13 +120,14 @@ d) **Setup PF4 as edge-trigger**:
   * ```GPIO_PORTF_IEV_R      &=  ~0x10;```
 
 e) **Clear Flag 4**
- * Write a 1 to the 4th bit will clear the interrupt flag (acknowledge) 
+ * Write a 1 to the 4th bit in the **GPIOICR** register to clear the interrupt flag (acknowledge) 
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioICR.png?raw=true)
   * ```GPIO_PORTF_ICR_R       =  0x10;```
 
 f) **Arm interrupt on PF4**: 
- * 
-  * ```GPIO_PORTF_IM_R       |=  0x10;```
+ * Set the 4th bit in the **GPIOIM** register to arm the interrupt. This will send the corresponding pins interupt to the interrupt controller (IEV).
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIM.png?raw=true)
+  * ```GPIO_PORTF_IM_R |=  0x10;```
 
 g) **Set priority 5**
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct PRI(n) register to write to. 
@@ -139,7 +140,9 @@ g) **Set priority 5**
  * ```NVIC_PRI7_R  =  (NVIC_PRI7_R&0xFF00FFFF)|0x00A00000;```
 
 h) **Enable interrupt 30 in NVIC**
- * NVIC_EN0_R =  0x40000000;  
+ * 
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/nvicEN0.png?raw=true)
+  * ```NVIC_EN0_R =  0x40000000;```  
 
 i) **Clear the I bit**
  *  EnableInterrupts();      
