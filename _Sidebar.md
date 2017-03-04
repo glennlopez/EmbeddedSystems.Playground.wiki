@@ -12,4 +12,4 @@
 
 * NVIC Configuration
  * [Edge Triggered Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Edge-Triggered-Interrupts)
- * Periodic Systick Interrupts
+ * [Periodic Systick Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Periodic-Systick-Interrupts)
