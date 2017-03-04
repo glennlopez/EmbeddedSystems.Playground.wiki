@@ -1,4 +1,4 @@
-NVIC (Nested Vectored Interrupt Controller) is found in every Cortex-M based micro controller. They allow for some very flexible ISRs (rather than having polled interrupts, you may have many small ISR's each with specific sources of interrupts interrupting each other based on priority). Find out more about NVIC's at [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html)
+**NVIC (Nested Vectored Interrupt Controller):** is found in every Cortex-M based micro controller. They allow for some very flexible ISRs (rather than having polled interrupts, you may have many small ISR's each with specific sources of interrupts interrupting each other based on priority). Find out more about NVIC's at [http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html](http://infocenter.arm.com/help/index.jsp?topic=/com.arm.doc.dai0179b/ar01s01s01.html)
 
 # Address definitions
 
