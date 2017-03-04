@@ -144,7 +144,7 @@ g) **Setup the interrupt priority to be 5** (any priority below 5 will interrupt
 h) **Enable interrupt 30 in NVIC**
  * In the Interrupts table (pg 102) we notice that GPIO Port F is **Interrupt Number 30**. We will use this information to select the correct EN(n) register to write to. 
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/nvic_GPIOPORTF.png)
- * Since our interrupt number for GPIO Port F is 30, we will write 1 to bit 30 to enable interrupts for GPIO Port F
+ * Since our interrupt number for GPIO Port F is 30, we will write 1 to bit 30 in the **EN0** register to enable interrupts for GPIO Port F
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/nvicEN0.png?raw=true)
   * ```NVIC_EN0_R =  0x40000000;```  
 
