@@ -148,3 +148,21 @@ h) **Enable interrupt 30 in NVIC**
 
 i) **Clear the I bit**
  *  EnableInterrupts();      
+
+# Interrupt Function Routine
+```c
+void GPIOPortF_Handler(void){
+  GPIO_PORTF_ICR_R = 0x10;      // acknowledge flag4
+  FallingEdges = FallingEdges + 1;
+}
+```
+
+# Main Function Routine
+```c
+int main(void){
+  EdgeCounter_Init();           // initialize GPIO Port F interrupt
+  while(1){
+    WaitForInterrupt();
+  }
+}
+```
