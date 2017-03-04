@@ -80,12 +80,13 @@ void EdgeCounter_Init(void){
 ```
 
 a) **Activate clock for Port F**:
- * Write a 1 to bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
+ * Set bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
 
-b) **Initialize counter**:
- *  ```FallingEdges   =  0;```
+b) **Initialize a counter**:
+ * Create a falling edges variable ```volatile unsigned long FallingEdges = 0;``` and set it to 0 
+  * ```FallingEdges   =  0;```
 
 c) **Setup PF4 as input**:
  * Clear the 4th bit in the **GPIODIR** register to make it an input
@@ -100,16 +101,20 @@ c) **Setup PF4 as input**:
  * Clear bits 16-19 (PMC4) in the **GPIOPCTL** register to disable peripheral control for PF4
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioPCTL.png?raw=true)
   * ```GPIO_PORTF_PCTL_R     &=  ~0x000F0000;```
- * Write a 0 in the **GPIOAMSEL** register to enable the analog function isolation (disabled analog function)
+ * Write a 0 in the **GPIOAMSEL** register to disabled analog mode function
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true) 
   * ```GPIO_PORTF_AMSEL_R     =  0;``` 
  * Set the 4rth bit in the **GPIOPUR** register to enable a weak pull up resistor in the MCU
-
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioPUR.png?raw=true)
   * ```GPIO_PORTF_PUR_R      |=  0x10;```
 
 d) **Setup PF4 as edge-trigger**:
- *  GPIO_PORTF_IS_R       &=  ~0x10;
- *  GPIO_PORTF_IBE_R      &=  ~0x10;
+ * Clear the 4th bit in the **GPIOIS** register to have PF4 be edge-sensitive (edge trigger)
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIS.png?raw=true)
+  * ```GPIO_PORTF_IS_R       &=  ~0x10;```
+ * Clear the 4th bit in the **GPIOIBE** register so we don't trigger on both the falling and rising edge; interrupt generation is controlled by the IEV
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioIBE.png?raw=true)
+  * ```GPIO_PORTF_IBE_R      &=  ~0x10;```
  *  GPIO_PORTF_IEV_R      &=  ~0x10;
 
 e) **Clear Flag 4**
