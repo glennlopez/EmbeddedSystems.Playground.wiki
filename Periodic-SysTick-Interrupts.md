@@ -68,3 +68,7 @@ a) **Disable SysTick during the setup routine:**
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCTRL.png?raw=true)
   * ```NVIC_ST_CTRL_R = 0;```
 
+b) **Setup the STRELOAD (reload value) register:**
+ * Set the **STRELOAD** value to the functions parameter and subtract it by 1 
+  * The unsigned long **period** is the parameter  ```c void SysTick_Init(unsigned long period)``` we want to pass to the STRELOAD register minus 1
+   * ```c NVIC_ST_RELOAD_R = period-1; ``` 
