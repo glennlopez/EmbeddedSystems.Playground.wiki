@@ -87,13 +87,13 @@ c) **Clear the value of STCURRENT:**
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCURRENT.png?raw=true)
   * ```NVIC_ST_CURRENT_R = 0; ```
 
-d) **Change the SysTick priority to 2** 
+d) **Change the SysTick priority to 2:** 
  * Set bits 29:31 in the **SYSPRI3** register to make SysTick a priority 2 interrupt handler
   * 2 = [0][1][0][RO] = **4**
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSYSPRI3.png?raw=true)
   * ```NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000;```
 
-e) **Re-Enable SysTick with core clock and Interrupt**
+e) **Re-Enable SysTick with core clock and Interrupt:**
  * Set bit 0 in the **STCTRL** register to enable SysTick
   * **[ENABLE]:** ```NVIC_ST_CTRL_R |= 0x01;```  
  * Set bit 1 in the **STCTRL** register to enable Interrupts for SysTick
@@ -104,3 +104,6 @@ e) **Re-Enable SysTick with core clock and Interrupt**
   * Lower clock rates will conserve power
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCTRL.png?raw=true)
   * ```NVIC_ST_CTRL_R = 0x07;```
+
+f) **Enable Global Interrupts:**
+ * Clear the I bit by calling ```  EnableInterrupts();  ```
