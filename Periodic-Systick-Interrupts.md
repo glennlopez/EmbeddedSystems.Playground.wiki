@@ -20,6 +20,7 @@
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
 * Port Configuration Offsets (pg 657)
+
  * **GPIODATA:** 0x3FC - Allows all 8 pins to be written to
  * **GPIODIR:** 0x400 - Direction
  * **GPIOAFSEL:** 0x420 - Alternate Function Select
