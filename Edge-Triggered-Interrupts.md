@@ -71,6 +71,7 @@ void EdgeCounter_Init(void){
   GPIO_PORTF_PCTL_R 	&= 	~0x000F0000; 	// configure PF4 as GPIO
   GPIO_PORTF_AMSEL_R 	 = 	0;       		//     disable analog functionality on PF
   GPIO_PORTF_PUR_R 		|= 	0x10;     		//     enable weak pull-up on PF4
+  
   GPIO_PORTF_IS_R 		&= 	~0x10;     		// (d) PF4 is edge-sensitive
   GPIO_PORTF_IBE_R 		&= 	~0x10;    		//     PF4 is not both edges
   GPIO_PORTF_IEV_R 		&= 	~0x10;    		//     PF4 falling edge event
