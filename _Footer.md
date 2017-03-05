@@ -1,1 +1,1 @@
-**Note:** The guides in these wiki are quick reference guides I made for myself and should not be used for teaching as they may contain errors or misinformation. 
+**Note:** The guides in these wiki are quick reference guides I made for myself and should not be used for teaching as they may contain errors that can misinformation students. If you are a student reading this, make sure you confirm everything you read on these wiki before taking it to heart. 
