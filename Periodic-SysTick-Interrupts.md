@@ -81,3 +81,8 @@ void SysTick_Init(unsigned long period){
    * ``` NVIC_ST_RELOAD_R = period-1; ``` 
   * The **STRELOAD** gets loaded into **STCURRENT** any time STCURRENT is decremented to the value of zero (0). When this happens **STCTRL** will also set the flag (in bit 16 of the STCTRL register) and start counting down STCURRENT again.
  * We will calculate the value of what to put in **period** which gets passed to STRELOAD in another step.
+
+c) **Clear the value of STCURRENT:**
+ * Writing any value to the **STCURRENT** register will clear (zero) the register, allowing it to take the value of **STRELOAD** when ```SysTick_Init()``` is initialized.
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCURRENT.png?raw=true)
+  * ```NVIC_ST_CURRENT_R = 0; ```
