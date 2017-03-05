@@ -29,7 +29,7 @@
 // Clock Gating Registers	
 #define SYSCTL_RCGC2_R          (*((volatile unsigned long *)0x400FE108))
 ```
-**NVIC Base Address:** 0xE000.E000
+**Core Peripherals Base Address:** 0xE000.E000
  * Enable Offsets (pg 132)
   * **EN0:** 0x100 - Interrupt 0-31 Set Enable
  * Priority Offset (pg 132)
