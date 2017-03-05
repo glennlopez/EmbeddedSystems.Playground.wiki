@@ -28,3 +28,10 @@
  * **GPIOAMSEL:** 0x528 - Analog Mode Select
  * **GPIOPCTL:** 0x52C - Port Control
 
+**NVIC Base Address:** 0xE000.E000
+
+// Systick & NVIC Registers
+#define NVIC_SYS_PRI3_R         (*((volatile unsigned long *)0xE000ED20))  // Sys. Handlers 12 to 15 Priority
+#define NVIC_ST_CTRL_R          (*((volatile unsigned long *)0xE000E010))
+#define NVIC_ST_RELOAD_R        (*((volatile unsigned long *)0xE000E014))
+#define NVIC_ST_CURRENT_R       (*((volatile unsigned long *)0xE000E018))
