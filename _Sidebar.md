@@ -1,6 +1,6 @@
 ![](http://blog.marcio-pulcinelli.com/wp-content/uploads/2014/02/launchpad-tivac-01.jpg)
 **TM4C123G** [(datasheet)](http://www.ti.com/lit/ds/spms376e/spms376e.pdf)
-> TM4C123G is a 32bit MCU based on the ARM® Cortex®-M4F
+> TM4C123G is a 32bit MCU based on the ARM® Cortex®-M4F architechture
 
 * Port Configuration
  * GPIO
