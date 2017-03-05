@@ -30,9 +30,8 @@
 #define SYSCTL_RCGC2_R          (*((volatile unsigned long *)0x400FE108))
 ```
 **Core Peripherals Base Address:** 0xE000.E000
- * Enable Offsets (pg 132)
+ * Nested Vectored Interrupt Controller Registers (pg 132)
   * **EN0:** 0x100 - Interrupt 0-31 Set Enable
- * Priority Offset (pg 132)
   * **PRI7:** 0x41C - Interrupt 28-31 Priority
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
