@@ -1,4 +1,8 @@
+SysTick registers can be used to create periodic events/interrupts. Periodic interrupts are useful in data acquisition systems, creating a periodic rate for reading data from sensors, and for low-bandwidth devices where real-time response is not necessary.
+
 # Address definitions
+>**Note:** The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
+
 ```c
 // GPIO Port Registers
 #define GPIO_PORTF_DATA_R       (*((volatile unsigned long *)0x400253FC))
