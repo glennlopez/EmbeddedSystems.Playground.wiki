@@ -1,4 +1,4 @@
-SysTick registers can be used to create periodic events/interrupts. Periodic interrupts are useful in data acquisition systems, creating a periodic rate for reading data from sensors, and for low-bandwidth devices where real-time response is not necessary.
+**SysTick** registers can be used to create periodic events/interrupts. Periodic interrupts are useful in data acquisition systems, creating a periodic rate for reading data from sensors, and for low-bandwidth devices where real-time response is not necessary.
 
 # Address definitions
 >**Note:** The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
@@ -48,14 +48,21 @@ SysTick registers can be used to create periodic events/interrupts. Periodic int
   * **RCGC2:** 0x108
 
 # SysTick Initialization Routine
+> Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
 ```c
 void SysTick_Init(unsigned long period){
-  NVIC_ST_CTRL_R = 0;         // disable SysTick during setup
-  NVIC_ST_RELOAD_R = period-1;// reload value
-  NVIC_ST_CURRENT_R = 0;      // any write to current clears it
-  NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000; // priority 2
-                              // enable SysTick with core clock and interrupts
-  NVIC_ST_CTRL_R = 0x07;
-  EnableInterrupts();
+
+  NVIC_ST_CTRL_R = 0;         // (a) disable SysTick during setup
+  NVIC_ST_RELOAD_R = period-1;// (b) reload value
+  NVIC_ST_CURRENT_R = 0;      // (c) any write to current clears it
+
+  NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000; // (d) priority 2
+  NVIC_ST_CTRL_R = 0x07;      // (e) enable SysTick with core clock and interrupts
+
+  EnableInterrupts();         // (f) clear I bit
 }
 ```
+a) **Disable SysTick during the setup routine:**
+ * 
+ * ```NVIC_ST_CTRL_R = 0;```
+
