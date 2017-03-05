@@ -28,7 +28,13 @@
  * **GPIOAMSEL:** 0x528 - Analog Mode Select
  * **GPIOPCTL:** 0x52C - Port Control
 
-**NVIC Base Address:** 0xE000.E000
+**Core Peripherals Base Address:** 0xE000.E000
+
+ * System Control Block Registers (pg 134)
+  * SYSPRI3: 0xD20
+
+ * System Timer (SysTick) Registers (pg 132)
+  * STCTRL: 0x010
 
 // Systick & NVIC Registers
 #define NVIC_SYS_PRI3_R         (*((volatile unsigned long *)0xE000ED20))  // Sys. Handlers 12 to 15 Priority
