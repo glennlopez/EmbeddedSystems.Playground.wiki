@@ -107,3 +107,21 @@ e) **Re-Enable SysTick with core clock and Interrupt:**
 
 f) **Enable Global Interrupts:**
  * Clear the I bit by calling ```  EnableInterrupts();  ```
+
+# GPIO PORT F Initialization Routine
+> Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
+
+```c
+void PortF_Init(void){ volatile unsigned long delay;
+  SYSCTL_RCGC2_R |= 0x00000020;	// (a) activate port F
+  delay = SYSCTL_RCGC2_R;		//     allow time for clock to start
+
+  GPIO_PORTF_DIR_R |= 0x04;		// (b) make PF2 output (PF2 built-in LED)
+  GPIO_PORTF_AFSEL_R &= ~0x04;	// (c) disable alt funct on PF2
+  GPIO_PORTF_DEN_R |= 0x04;		// (d) enable digital I/O on PF2
+  GPIO_PORTF_AMSEL_R = 0;		// (e) disable analog functionality on PF
+
+  // (f) configure PF2 as GPIO
+  GPIO_PORTF_PCTL_R = (GPIO_PORTF_PCTL_R&0xFFFFF0FF)+0x00000000;
+}
+```
