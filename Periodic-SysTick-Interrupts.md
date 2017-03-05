@@ -31,13 +31,15 @@
 **Core Peripherals Base Address:** 0xE000.E000
 
  * System Control Block Registers (pg 134)
-  * SYSPRI3: 0xD20
+  * **SYSPRI3:** 0xD20
 
  * System Timer (SysTick) Registers (pg 132)
-  * STCTRL: 0x010
+  * **STCTRL:** 0x010
+  * **STRELOAD:** 0x014
+  * **STCURRENT:** 0x018
 
-// Systick & NVIC Registers
-#define NVIC_SYS_PRI3_R         (*((volatile unsigned long *)0xE000ED20))  // Sys. Handlers 12 to 15 Priority
-#define NVIC_ST_CTRL_R          (*((volatile unsigned long *)0xE000E010))
-#define NVIC_ST_RELOAD_R        (*((volatile unsigned long *)0xE000E014))
-#define NVIC_ST_CURRENT_R       (*((volatile unsigned long *)0xE000E018))
+**System Control Registers Base Address:** 0x400F.E000
+
+ * System Control Legacy Registers (pg 234)
+  * **RCGC2:** 0x108
+
