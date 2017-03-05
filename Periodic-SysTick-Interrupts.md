@@ -89,8 +89,18 @@ c) **Clear the value of STCURRENT:**
 
 d) **Change the SysTick priority to 2** 
  * Set bits 29:31 in the **SYSPRI3** register to make SysTick a priority 2 interrupt handler
+  * 2 = [0][1][0][RO] = **4**
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSYSPRI3.png?raw=true)
-  * 2 = [0][1][0][RO] = **4 (bit 28 is Read Only)**
-  * 4 is used instead of 2 (0x4000.0000) because the first bit in the 8th nibble of the long-word is RO(read only)
   * ```NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000;```
- * 
+
+e) **Re-Enable SysTick with core clock and Interrupt**
+ * Set bit 0 in the **STCTRL** register to enable SysTick
+  * **[ENABLE]:** ```NVIC_ST_CTRL_R |= 0x01;```  
+ * Set bit 1 in the **STCTRL** register to enable Interrupts for SysTick
+  * **[INTEN]:** ```NVIC_ST_CTRL_R |= 0x02;```
+ * Set bit 2 in the **STCTRL** register to set SysTicks clock source to System Clock **(16MHz)**
+  * **[CLK_SRC]:** ```NVIC_ST_CTRL_R |= 0x04;```
+  * Higher clock rates will increase performance
+  * Lower clock rates will conserve power
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCTRL.png?raw=true)
+  * ```NVIC_ST_CTRL_R = 0x07;```
