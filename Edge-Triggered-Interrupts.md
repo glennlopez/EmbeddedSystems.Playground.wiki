@@ -52,8 +52,9 @@
   * **GPIORIS:** 0x414 - Raw Interrupt Status
   * **GPIOICR:** 0x41C - Interrupt Clear
 
-**System Control:** 0x400F.E000
- * Run Mode Clock Gating Control Register 2 (pg 234 & 462)
+**System Control Registers Base Address:** 0x400F.E000
+
+ * System Control Legacy Registers (pg 234)
   * **RCGC2:** 0x108
 
 # Port Initialization 
