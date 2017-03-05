@@ -52,14 +52,14 @@
 
 ```c
 void SysTick_Init(unsigned long period){
-
+  // Setup Routine
   NVIC_ST_CTRL_R = 0;         // (a) disable SysTick during setup
   NVIC_ST_RELOAD_R = period-1;// (b) reload value
   NVIC_ST_CURRENT_R = 0;      // (c) any write to current clears it
-
   NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000; // (d) priority 2
+ 
+  // Re-enable SysTick & Interupts
   NVIC_ST_CTRL_R = 0x07;      // (e) enable SysTick with core clock and interrupts
-
   EnableInterrupts();         // (f) clear I bit
 }
 ```
@@ -76,7 +76,7 @@ void SysTick_Init(unsigned long period){
   NVIC_ST_RELOAD_R = period-1; //<-- notice the -1
 }
 ```
-  * We will pass what ever value **period** -1 has to the **STRELOAD** register
+  * We will pass whatever value **period** -1 has to the **STRELOAD** register
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTRELOAD.png?raw=true)
    * ``` NVIC_ST_RELOAD_R = period-1; ``` 
   * The **STRELOAD** gets loaded into **STCURRENT** any time STCURRENT is decremented to the value of zero (0). When this happens **STCTRL** will also set the flag (in bit 16 of the STCTRL register) and start counting down STCURRENT again.
@@ -86,3 +86,11 @@ c) **Clear the value of STCURRENT:**
  * Writing any value to the **STCURRENT** register will clear (zero) the register, allowing it to take the value of **STRELOAD** when ```SysTick_Init()``` is initialized.
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCURRENT.png?raw=true)
   * ```NVIC_ST_CURRENT_R = 0; ```
+
+d) **Change the SysTick priority to 2** 
+ * Set bits 29:31 in the **SYSPRI3** register to make SysTick a priority 2 interrupt handler
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSYSPRI3.png?raw=true)
+  * 2 = [0][1][0][RO] = **4 (bit 28 is Read Only)**
+  * 4 is used instead of 2 (0x4000.0000) because the first bit in the 8th nibble of the long-word is RO(read only)
+  * ```NVIC_SYS_PRI3_R = (NVIC_SYS_PRI3_R&0x00FFFFFF)|0x40000000;```
+ * 
