@@ -69,12 +69,12 @@ a) **Disable SysTick during the setup routine:**
   * ```NVIC_ST_CTRL_R = 0;```
 
 b) **Setup the STRELOAD (reload value) register:**
- * Set the **STRELOAD** value to the functions parameter and subtract it by 1 
+ * Set the **STRELOAD** value to the functions parameter (so we can later calculate the variable to correspond to a 1ms cycle)
 ```c
 void SysTick_Init(unsigned long period){
-  NVIC_ST_RELOAD_R = period-1;// (b) reload value
+  NVIC_ST_RELOAD_R = period-1; //<-- notice the -1
 }
 ```
-  * The **unsigned long period** is the parameter  ``` void SysTick_Init(unsigned long period)``` we want to pass to the STRELOAD register minus 1
+  * We will pass what ever value **period** -1 has to the **STRELOAD** register
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTRELOAD.png?raw=true)
   * ``` NVIC_ST_RELOAD_R = period-1; ``` 
