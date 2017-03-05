@@ -35,12 +35,12 @@
 **Core Peripherals Base Address:** 0xE000.E000
 
  * System Control Block Registers (pg 134)
-  * **SYSPRI3:** 0xD20
+  * **SYSPRI3:** 0xD20 - System Handler Priority 3
 
  * System Timer (SysTick) Registers (pg 132)
-  * **STCTRL:** 0x010
-  * **STRELOAD:** 0x014
-  * **STCURRENT:** 0x018
+  * **STCTRL:** 0x010 - SysTick Control and Status Register
+  * **STRELOAD:** 0x014 - SysTick Reload Value Register
+  * **STCURRENT:** 0x018 - SysTick Current Value Register
 
 **System Control Registers Base Address:** 0x400F.E000
 
@@ -64,6 +64,7 @@ void SysTick_Init(unsigned long period){
 }
 ```
 a) **Disable SysTick during the setup routine:**
- * 
- * ```NVIC_ST_CTRL_R = 0;```
+ * Write a 0 on the **STCTRL** register to disable the SysTick
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioSTCTRL.png?raw=true)
+  * ```NVIC_ST_CTRL_R = 0;```
 
