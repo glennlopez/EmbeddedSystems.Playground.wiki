@@ -170,6 +170,8 @@ void GPIOPortF_Handler(void){
  * ```FallingEdges = FallingEdges + 1;```
 
 # Main Function Routine
+**Reminder:** Interrupts are called by a hardware event, rather than software call (ie: function();) so we do not need to define a function call in main() for any interrupts. An interrupt vector is setup in the initialization routine to enable an interrupt handler to work in the background. This is why you do not see the ```GPIOPortF_Handler()``` called in main()
+
 ```c
 int main(void){
   EdgeCounter_Init();           // initialize GPIO Port F interrupt
