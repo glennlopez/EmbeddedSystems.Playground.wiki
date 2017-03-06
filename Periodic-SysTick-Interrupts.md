@@ -125,3 +125,35 @@ void PortF_Init(void){ volatile unsigned long delay;
   GPIO_PORTF_PCTL_R = (GPIO_PORTF_PCTL_R&0xFFFFF0FF)+0x00000000;
 }
 ```
+
+a) **Activate the run mode clock gating control for Port F**:
+ * To use any of the features for a digital I/O port, we first enable its clock in the Run Mode Clock Gating Control Register 2 (RCGC2)
+ * Set bit 5 (GPIOF), on the **RCGC2** register to activate the clock for Port F.
+![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
+  *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
+ * Adding ```delay = SYSCTL_RCGC2_R;``` will delay the next instructions until the port clock is ready
+
+b) **Setup PF2 as digital output**:
+ * Set bit 2 in the **GPIODIR** register to make it an output
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDIR.png?raw=true) 
+  * ```GPIO_PORTF_DIR_R  |=  0x04;```
+
+c) **Disable alternative function on PF2:**
+* Clear bit 2 in the **GPIOAFSEL** register to disable alternate functions
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAFSEL.png?raw=true)
+  * ```GPIO_PORTF_AFSEL_R  &=  ~0x04;```
+
+d) **Setup PF2 as a digital I/O:**
+ * Set bit 2 in the **GPIODEN** register to make the pin digital enabled
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
+  * ```GPIO_PORTF_DEN_R  |=  0x04;```
+
+e) **Disable analog mode on port f:**
+ * Write a 0 in the **GPIOAMSEL** register to disabled analog mode function
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true) 
+  * ```GPIO_PORTF_AMSEL_R     =  0;``` 
+
+f) **Configure PF2 as GPIO**
+ * Clear bits 8:11 (PMC2) in the **GPIOPCTL** register to disable peripheral control for PF2 (all GPIO pins are configured as GPIO by default)
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioPCTL.png?raw=true)
+  * ```GPIO_PORTF_PCTL_R     &=  ~0x00000F00;```
