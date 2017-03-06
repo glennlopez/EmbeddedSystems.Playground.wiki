@@ -113,16 +113,14 @@ f) **Enable Global Interrupts:**
 
 ```c
 void PortF_Init(void){ volatile unsigned long delay;
-  SYSCTL_RCGC2_R |= 0x00000020;	// (a) activate port F
-  delay = SYSCTL_RCGC2_R;		//     allow time for clock to start
+  SYSCTL_RCGC2_R 			|= 0x00000020;		// (a) activate port F
+  delay = SYSCTL_RCGC2_R;       				//     allow time for clock to start
 
-  GPIO_PORTF_DIR_R |= 0x04;		// (b) make PF2 output (PF2 built-in LED)
-  GPIO_PORTF_AFSEL_R &= ~0x04;	// (c) disable alt funct on PF2
-  GPIO_PORTF_DEN_R |= 0x04;		// (d) enable digital I/O on PF2
-  GPIO_PORTF_AMSEL_R = 0;		// (e) disable analog functionality on PF
-
-  // (f) configure PF2 as GPIO
-  GPIO_PORTF_PCTL_R = (GPIO_PORTF_PCTL_R&0xFFFFF0FF)+0x00000000;
+  GPIO_PORTF_DIR_R 		|= 0x04;     			// (b) make PF2 output (PF2 built-in LED)
+  GPIO_PORTF_AFSEL_R 	&= ~0x04;  				// (c) disable alt funct on PF2
+  GPIO_PORTF_DEN_R 		|= 0x04;     			// (d) enable digital I/O on PF2
+  GPIO_PORTF_AMSEL_R 	 = 0;       			// (e) disable analog functionality on PF
+  GPIO_PORTF_PCTL_R   &=  ~0x00000F00;	        // (f) configure PF2 as GPIO
 }
 ```
 
@@ -132,6 +130,7 @@ a) **Activate the run mode clock gating control for Port F**:
 ![](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
   *  ```SYSCTL_RCGC2_R  |=  0x00000020;```
  * Adding ```delay = SYSCTL_RCGC2_R;``` will delay the next instructions until the port clock is ready
+  * ```volatile unsigned long delay;``` is added within the routine/function
 
 b) **Setup PF2 as digital output**:
  * Set bit 2 in the **GPIODIR** register to make it an output
