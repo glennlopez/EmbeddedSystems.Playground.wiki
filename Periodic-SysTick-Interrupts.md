@@ -173,8 +173,8 @@ void SysTick_Handler(void){
 1) **Add [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s)** to your project source (this file contains the vector tables for your interrupt handlers without having to program them in assembly).
 
 2) Find the **SysTick handler** in the vector table (within startup.s)
-![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK.png?raw=true)
-* Notice that its vector name is ```SysTick_Handler```. You can use this name to re-define the function as an ISR ```void SysTick_Handler(void)``` in your program.
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK2.png?raw=true)
+* Notice that its vector name is ```SysTick_Handler```. You can use this name to define an ISR ```void SysTick_Handler(void)``` in your program.
 
 3) **Toggle PF2** when the the ISR is invoked.
  * Toggle bit 2 in the **GPIODATA** register 
