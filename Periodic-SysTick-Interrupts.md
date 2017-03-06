@@ -1,7 +1,8 @@
-**SysTick** registers can be used to create periodic events/interrupts. Periodic interrupts are useful in data acquisition systems, creating a periodic rate for reading data from sensors, and for low-bandwidth devices where real-time response is not necessary.
+**SysTick** can be used to create periodic interrupts. Periodic interrupts are useful for data acquisition systems, low-bandwidth devices where real-time response is not necessary, when we wish to perform I/O functions in the background, or when cannot generate interrupts directly.
+
+>**Note:** The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
 
 # Address definitions
->**Note:** The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
 
 ```c
 // GPIO Port Registers
@@ -160,7 +161,8 @@ f) **Configure PF2 as GPIO**
 
 
 
-# SysTick Interupt Service Routine
+# SysTick Interrupt Service Routine
+Setting the **[INTEN]** bit in the **STCTRL** register will "flag"/call the SysTick_Handler vector when ever the **STCURRENT** register is decremented to 0 (zero).  
 ```c
 void SysTick_Handler(void){
   GPIO_PORTF_DATA_R ^= 0x04;       // toggle PF2
@@ -172,6 +174,8 @@ void SysTick_Handler(void){
 
 
 # Main Function Routine
+**Reminder:** Interrupts are called by a hardware event, rather than software call (ie: function();) so we do not need to define a function call in main() for any interrupts. An interrupt vector is setup in the initialization routine to enable an interrupt handler to work in the background. This is why you dont see the ```SysTick_Handler()``` called in main()
+
 ```c
 int main(void){
 	Counts = 0;
