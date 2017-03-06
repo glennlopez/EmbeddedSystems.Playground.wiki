@@ -162,7 +162,7 @@ f) **Configure PF2 as GPIO**
 
 
 # SysTick Interrupt Service Routine
-Setting the **[INTEN]** bit in the **STCTRL** register will "flag" the SysTick_Handler vector when ever the **STCURRENT** register is decremented to 0 (zero). 
+Setting the **[INTEN]** bit in the **STCTRL** register will "flag" the SysTick_Handler vector when ever the **STCURRENT** register is decremented to 0 (zero). This means that anytime STRCURRENT decrements to 0 (zero), the function/ISR below will be called by the interrupt vector. How this is setup is described below.
 ```c
 void SysTick_Handler(void){
   GPIO_PORTF_DATA_R ^= 0x04;       // toggle PF2
@@ -170,11 +170,16 @@ void SysTick_Handler(void){
 }
 ```
 
-* Start by adding the [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s) file to your project source (this file contains the vector tables for your interrupt handlers without having to program them in assembly).
-* Find the SysTick handler in the vector table (within startup.s)
-![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK.png?raw=true)
- * Notice that its vector name is ```SysTick_Handler```. You can use this name to re-define the function as an ISR ```void SysTick_Handler(void)```.
+1) **Add [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s)** to your project source (this file contains the vector tables for your interrupt handlers without having to program them in assembly).
 
+2) Find the **SysTick handler** in the vector table (within startup.s)
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK.png?raw=true)
+* Notice that its vector name is ```SysTick_Handler```. You can use this name to re-define the function as an ISR ```void SysTick_Handler(void)``` in your program.
+
+3) **Toggle PF2** when the the ISR is invoked.
+ * Toggle bit 2 in the **GPIODATA** register 
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDATA.png?raw=true)
+  * ```  GPIO_PORTF_DATA_R ^= 0x04; ```
 
 
 # Main Function Routine
