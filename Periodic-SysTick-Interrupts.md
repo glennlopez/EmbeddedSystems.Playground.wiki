@@ -1,6 +1,6 @@
 **SysTick** can be used to create periodic interrupts. Periodic interrupts are useful for data acquisition systems, low-bandwidth devices where real-time response is not necessary, when we wish to perform I/O functions in the background, or when cannot generate interrupts directly.
 
->**Note:** The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
+>The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
 
 # Address definitions
 
@@ -162,7 +162,7 @@ f) **Configure PF2 as GPIO**
 
 
 # SysTick Interrupt Service Routine
-Setting the **[INTEN]** bit in the **STCTRL** register will "flag"/call the SysTick_Handler vector when ever the **STCURRENT** register is decremented to 0 (zero).  
+Setting the **[INTEN]** bit in the **STCTRL** register will "flag" the SysTick_Handler vector when ever the **STCURRENT** register is decremented to 0 (zero). 
 ```c
 void SysTick_Handler(void){
   GPIO_PORTF_DATA_R ^= 0x04;       // toggle PF2
@@ -170,6 +170,10 @@ void SysTick_Handler(void){
 }
 ```
 
+* Start by adding the [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s) file to your project source (this file contains the vector tables for your interrupt handlers without having to program them in assembly).
+* Find the SysTick handler in the vector table (within startup.s)
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK.png?raw=true)
+ * Notice that its vector name is ```SysTick_Handler```. You can use this name to re-define the function as an ISR ```void SysTick_Handler(void)```.
 
 
 
