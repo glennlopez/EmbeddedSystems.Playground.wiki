@@ -2,7 +2,7 @@
 **TM4C123G** [(datasheet)](http://www.ti.com/lit/ds/spms376e/spms376e.pdf)
 > TM4C123G is a 32bit MCU based on the ARM® Cortex®-M4F architecture
 
-* Port Configuration
+* [Port Configuration](https://training.ti.com/tm4c123g-launchpad-workshop-series-3-15-tivaware-initialization-and-gpio?cu=12299)
  * GPIO
  * [UART](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/UART)
 
