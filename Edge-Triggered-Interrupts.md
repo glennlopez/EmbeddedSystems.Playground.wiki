@@ -55,7 +55,7 @@
 **System Control Registers Base Address:** 0x400F.E000
 
  * System Control Legacy Registers (pg 234)
-  * **RCGC2:** 0x108
+  * **RCGC2:** 0x108 - Clock Gating Control Register 2 
 
 # Port Initialization 
 > Some C monikers will be used in the steps below. If you are not familiar with what setting, clearing, or toggling bits are, you can read about them at [https://en.wikipedia.org/wiki/Bit_manipulation](https://en.wikipedia.org/wiki/Bit_manipulation)
