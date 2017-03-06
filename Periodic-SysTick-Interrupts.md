@@ -156,3 +156,31 @@ f) **Configure PF2 as GPIO**
  * Clear bits 8:11 (PMC2) in the **GPIOPCTL** register to disable peripheral control for PF2 (all GPIO pins are configured as GPIO by default)
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioPCTL.png?raw=true)
   * ```GPIO_PORTF_PCTL_R     &=  ~0x00000F00;```
+
+
+
+
+# SysTick Interupt Service Routine
+```c
+void SysTick_Handler(void){
+  GPIO_PORTF_DATA_R ^= 0x04;       // toggle PF2
+  Counts = Counts + 1;
+}
+```
+
+
+
+
+# Main Function Routine
+```c
+int main(void){
+	Counts = 0;
+	PortF_Init();								// initialize portf config
+  SysTick_Init(16000);        // initialize SysTick timer
+  EnableInterrupts();
+
+  while(1){                   // interrupts every 1ms, 500 Hz flash
+    WaitForInterrupt();
+  }
+}
+```
