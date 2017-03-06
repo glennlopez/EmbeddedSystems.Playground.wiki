@@ -10,6 +10,6 @@
  * [Systick](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/SysTick)
  * [PLL](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/PLL)
 
-* NVIC Configuration
+* NVIC Configuration [(TI Workshop)](https://training.ti.com/tm4c123g-launchpad-workshop-series-4-15-interrupts-and-timers?cu=12299)
  * [Edge Triggered Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Edge-Triggered-Interrupts)
  * [Periodic Systick Interrupts](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/Periodic-SysTick-Interrupts)
