@@ -170,16 +170,17 @@ void SysTick_Handler(void){
 }
 ```
 
-1) **Add [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s)** to your project source (this file contains the vector tables for your interrupt handlers without having to program them in assembly).
+1) **Adding [startup.s](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/01%20-%20Independent%20Study/UTAustinX_610/TExaSware/C12_PeriodicSysTickInts/startup.s)** to your project source allows you to use pre-defined vector tables for your ISRs.
 
-2) Find the **SysTick handler** in the vector table (within startup.s)
+2) Find the SysTick handler in the vector table (within startup.s)
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/vectorSYSTICK2.png?raw=true)
-* Notice that its vector name is ```SysTick_Handler```. You can use this name to define an ISR ```void SysTick_Handler(void)``` in your program.
+* Notice that its vector name is ```SysTick_Handler```. You can use this name to **define an ISR:** ```void SysTick_Handler(void)``` in your program.
 
-3) **Toggle PF2** when the the ISR is invoked.
+3) **Toggle PF2** when the the ISR is called via hardware interrupt.
  * Toggle bit 2 in the **GPIODATA** register 
 ![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/gpioDATA.png?raw=true)
   * ```  GPIO_PORTF_DATA_R ^= 0x04; ```
+ * Add a counter to keep track how many times SysTick invoked the periodic interrupt: ``` Counts = Counts + 1; ```
 
 
 # Main Function Routine
@@ -187,13 +188,13 @@ void SysTick_Handler(void){
 
 ```c
 int main(void){
-	Counts = 0;
-	PortF_Init();								// initialize portf config
-  SysTick_Init(16000);        // initialize SysTick timer
-  EnableInterrupts();
+   Counts = 0;
+   PortF_Init();								// initialize portf config
+   SysTick_Init(16000);        // initialize SysTick timer
+   EnableInterrupts();
 
-  while(1){                   // interrupts every 1ms, 500 Hz flash
-    WaitForInterrupt();
+   while(1){                   // interrupts every 1ms, 500 Hz flash
+      WaitForInterrupt();
   }
 }
 ```
