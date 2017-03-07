@@ -200,8 +200,8 @@ int main(void){
 
 (c)
 * Algebraically calculate the value for the argument that **SysTick_Init(arg)** must take in order to delay the process for 1ms (this value gets passed to the **STRELOAD**): 
-    * STRELOAD * [**(1/System Clock)** *] = **1ms**
-        * STRELOAD * [**(1/16MHz)** *] = **1ms**
+    * STRELOAD * [(1/System Clock)] = 1ms
+        * STRELOAD * [(1/16MHz)] = 1ms
            * STRELOAD * 62.5ns = 1ms
                * STRELOAD = 1ms/62.5ns
                * STRELOAD = (1^-3)/(62.5^-9)
