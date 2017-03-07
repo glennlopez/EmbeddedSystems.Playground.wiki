@@ -184,25 +184,42 @@ void SysTick_Handler(void){
 
 
 # Main Function Routine
-**Reminder:** Interrupts are called/invoked by a hardware event, rather than software call (ie: function();). This is why you dont see the ```SysTick_Handler()``` called anywhere in the program. The interrupt vector is responsible for interupting the foreground thread. The code below explains how this works.
+**Reminder:** Interrupts are called/invoked by a hardware event, rather than software call (ie: function();). This is why you dont see the ```SysTick_Handler()``` called anywhere in the program. The interrupt vector is responsible for interrupting the foreground thread. The code below explains how this works.
 ```c
 int main(void){
    Counts = 0;
+
+   // System Initialization Routine
    PortF_Init();         // (a) initialize portf config
    SysTick_Init(16000);  // (b) initialize SysTick timer
    EnableInterrupts();   // (c) clear I bit (global enable)
 
-   while(1){             // (d) interrupts every 1ms, 500 Hz flash
-      WaitForInterrupt();
+   // Program routine
+   while(1){             
+      WaitForInterrupt();// (d) place the CPU on low power 
   }
 }
 ```
+>**Note** Counts is an optional parameter you can use to keep track of how many times SysTick has invoked an interrupt to toggle PF2.
+ 
+(a) **Initialize Port F:**
+ * Setup the port initialization for the SysTick timer
+  * ``` PortF_Init();```
 
-(c)
-* Algebraically calculate the value for the argument that **SysTick_Init(arg)** must take in order to delay the process for 1ms (this value gets passed to the **STRELOAD**): 
+(b) **Initialize the SysTick timer:** 
+
+* Algebraically calculate the value for the argument that **SysTick_Init('arg')** must take in order to delay the process for 1ms (this argument gets passed to the **STRELOAD** register on initilization): 
     * STRELOAD * [(1/System Clock)] = 1ms
         * STRELOAD * [(1/16MHz)] = 1ms
            * STRELOAD * 62.5ns = 1ms
                * STRELOAD = 1ms/62.5ns
                * STRELOAD = (1^-3)/(62.5^-9)
                * **STRELOAD = 16,000**
+  * ```SysTick_Init(16000);``
+
+(c) **Clear the I bit:**
+ * Clearing the I bit (global interrupt bit/ I = 0) will enable Interrupts for this program.
+  * ```EnableInterrupts();```
+
+(d) **Wait on Low power:**
+ * the ```WaitForInterrupt();``` call will put the CPU in low power mode while it waits for an interrupt to be invoked.
