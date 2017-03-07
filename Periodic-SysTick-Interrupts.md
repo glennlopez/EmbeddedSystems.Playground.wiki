@@ -184,17 +184,25 @@ void SysTick_Handler(void){
 
 
 # Main Function Routine
-**Reminder:** Interrupts are called by a hardware event, rather than software call (ie: function();) so we do not need to define a function call in main() for any interrupts. An interrupt vector is setup in the initialization routine to enable an interrupt handler to work in the background. This is why you dont see the ```SysTick_Handler()``` called in main()
-
+**Reminder:** Interrupts are called/invoked by a hardware event, rather than software call (ie: function();). This is why you dont see the ```SysTick_Handler()``` called anywhere in the program. The interrupt vector is responsible for interupting the foreground thread. The code below explains how this works.
 ```c
 int main(void){
    Counts = 0;
-   PortF_Init();								// initialize portf config
-   SysTick_Init(16000);        // initialize SysTick timer
-   EnableInterrupts();
+   PortF_Init();         // (a) initialize portf config
+   SysTick_Init(16000);  // (b) initialize SysTick timer
+   EnableInterrupts();   // (c) clear I bit (global enable)
 
-   while(1){                   // interrupts every 1ms, 500 Hz flash
+   while(1){             // (d) interrupts every 1ms, 500 Hz flash
       WaitForInterrupt();
   }
 }
 ```
+
+(c)
+* Algebraically calculate the value for the argument that **SysTick_Init()** must take in order to delay the proccess for 1ms (this value gets passed to the **STRELOAD** -1): 
+    * COUNT * [**(1/System Clock)** *] = **1ms**
+        * COUNT * [**(1/16MHz)** *] = **1ms**
+           * COUNT * 62.5ns = 1ms
+               * COUNT = 1ms/62.5ns
+               * COUNT = (1^-3)/(62.5x^-9)
+               * COUNT = 80,000 
