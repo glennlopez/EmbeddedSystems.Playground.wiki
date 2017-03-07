@@ -205,4 +205,4 @@ int main(void){
            * COUNT * 62.5ns = 1ms
                * COUNT = 1ms/62.5ns
                * COUNT = (1^-3)/(62.5x^-9)
-               * COUNT = 80,000 
+               * COUNT = 16,000
