@@ -200,9 +200,7 @@ int main(void){
   }
 }
 ```
->**Note:** 'Counts' is optional. You can use it to keep track of how many times SysTick has invoked an interrupt to toggle PF2 on or off.
- * ```volatile unsigned long Counts = 0;```
- * ```  Counts = 0; ```
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/02%20-%20Finished%20Labs/UTAustinX%20-%20Multi-Threaded%20Interfacing/Lab12%20-%20Interrupts/lab12_notes/SysTickInterrupt.gif?raw=true)
  
 (a) **Initialize Port F:**
  * Setup the port initialization for the SysTick timer
