@@ -185,6 +185,9 @@ void SysTick_Handler(void){
 
 # Main Function Routine
 **Reminder:** Interrupts are called/invoked by a hardware event, rather than software call (ie: function();). This is why you dont see the ```SysTick_Handler()``` called anywhere in the program. The interrupt vector is responsible for interrupting the foreground thread. The code below explains how this works.
+
+![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/02%20-%20Finished%20Labs/UTAustinX%20-%20Multi-Threaded%20Interfacing/Lab12%20-%20Interrupts/lab12_notes/SysTickInterrupt.gif?raw=true)
+ 
 ```c
 int main(void){
    Counts = 0;
@@ -200,8 +203,7 @@ int main(void){
   }
 }
 ```
-![](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/02%20-%20Finished%20Labs/UTAustinX%20-%20Multi-Threaded%20Interfacing/Lab12%20-%20Interrupts/lab12_notes/SysTickInterrupt.gif?raw=true)
- 
+
 (a) **Initialize Port F:**
  * Setup the port initialization for the SysTick timer
   * ``` PortF_Init();```
