@@ -99,13 +99,13 @@ void SysTick_Wait(unsigned long delay){
 }
 ```
 
-5) Algebraically calculate the value for the argument that **SysTick_Wait()** must take in order to delay the proccess for 1ms: 
-    * COUNT * [(1/System Clock) * 10^9] = 1ms
-        * COUNT * [(1/80MHz) * 10^9] = 1ms
-           * COUNT * 12.5ns = 1ms
-               * COUNT = 1ms/12.5ns
-               * COUNT = (1x10^-3)/(12.5x10^-9)
-               * COUNT = 80,000 
+5) Algebraically calculate the value for the argument that **SysTick_Wait('arg')** must take in order to delay the process for 1ms (this argument gets passed to the **STRELOAD** register on initilization): 
+    * STREALOAD * [(1/System Clock)] = 1ms
+        * STREALOAD * [(1/80MHz)] = 1ms
+           * STREALOAD * 12.5ns = 1ms
+               * STREALOAD = 1ms/12.5ns
+               * STREALOAD = (1^-3)/(12.5^-9)
+               * STREALOAD = 80,000 
 
 6) Create a new function that will iterate the first function as per "unsigned long delay" argument:
 ```c
