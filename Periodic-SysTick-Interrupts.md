@@ -200,8 +200,9 @@ int main(void){
   }
 }
 ```
->**Note** Counts is an optional parameter you can use to keep track of how many times SysTick has invoked an interrupt to toggle PF2.
+>**Note:** 'Counts' is optional. You can use it to keep track of how many times SysTick has invoked an interrupt to toggle PF2 on or off.
  * ```volatile unsigned long Counts = 0;```
+ * ```  Counts = 0; ```
  
 (a) **Initialize Port F:**
  * Setup the port initialization for the SysTick timer
@@ -216,14 +217,14 @@ int main(void){
                * STRELOAD = 1ms/62.5ns
                * STRELOAD = (1^-3)/(62.5^-9)
                * **STRELOAD = 16,000**
-  * ```SysTick_Init(16000);``
+  * ```SysTick_Init(16000);```
 
 (c) **Enable Global Interrupts:**
  * Clearing the I bit (global interrupt bit/ I = 0) will enable Interrupts for this program.
-  * ```void EnableInterrupts(void);  // Enable interrupts```
+  * ```void EnableInterrupts(void);```
   * ```EnableInterrupts();```
 
 (d) **Wait on Low power:**
  * The **WaitForInterrupt()** call will put the CPU in low power mode while it waits for an interrupt to be invoked.
-  * ```void WaitForInterrupt(void);  // low power mode```
-  * ``````WaitForInterrupt();```
+  * ```void WaitForInterrupt(void);```
+  * ```WaitForInterrupt();```
