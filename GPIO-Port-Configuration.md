@@ -19,7 +19,6 @@ void delay(int param);
 
 # Port Initialization
 ```c
-// Initialize PortF as Digital
 void initPortF(void){    unsigned long volatile delay;
 
     // Port Clock Control
@@ -49,3 +48,5 @@ void main(void) {
 	
 }
 ```
+
+# Bit-specific Addressing
