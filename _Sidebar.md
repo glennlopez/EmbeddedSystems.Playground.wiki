@@ -3,7 +3,7 @@
 > TM4C123G is a 32bit MCU based on the ARM® Cortex®-M4F architecture
 
 * [Port Configuration](https://training.ti.com/tm4c123g-launchpad-workshop-series-3-15-tivaware-initialization-and-gpio?cu=12299)
- * GPIO
+ * [GPIO](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/GPIO-Port-Configuration)
  * [UART](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/UART)
 
 * Clock Configuration
