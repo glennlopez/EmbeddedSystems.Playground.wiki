@@ -49,7 +49,7 @@ void main(void) {
 }
 ```
 
-# Bit-specific Addressing
+# Using: Bit-specific Addressing
 ```c
 // PortF Bit-specific Address: (7|200, 6|100, 5|80, 4|40, 3|20, 2|10, 1|08, 0|04)
 #define LED_B                   (*((volatile unsigned long *)0x40025010))
@@ -61,9 +61,9 @@ void main(void) {
 ```
 
 ```c
-    while(1){
-        LED_G ^= ON;
-        delay(param);
-    }
+while(1){
+   LED_G ^= ON;
+   delay(param);
+}
 ```
-# Adding Inputs (SW1 & SW2)
+# Using: Inputs (SW1 & SW2)
