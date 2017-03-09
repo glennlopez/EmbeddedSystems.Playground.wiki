@@ -57,9 +57,6 @@ void main(void) {
 #define LED_B                   (*((volatile unsigned long *)0x40025010))
 #define LED_R                   (*((volatile unsigned long *)0x40025008))
 #define LED_G                   (*((volatile unsigned long *)0x40025020))
-
-#define ON                      0xFF
-#define OFF                     0x00
 ```
 
 ```c
