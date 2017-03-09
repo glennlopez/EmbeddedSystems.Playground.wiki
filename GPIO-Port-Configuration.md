@@ -52,6 +52,7 @@ void main(void) {
 ```
 
 # Adding: Bit-specific Addressing
+Add the register definitions below to the ones in the begining of this wiki.
 ```c
 // PortF Bit-specific Address: (7|200, 6|100, 5|80, 4|40, 3|20, 2|10, 1|08, 0|04)
 #define LED_B                   (*((volatile unsigned long *)0x40025010))
