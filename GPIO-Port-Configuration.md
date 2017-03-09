@@ -1,3 +1,5 @@
+[WIKI ENTRY IS WORK IN PROGRESS]
+
 # Address definitions
 
 ```c
@@ -49,7 +51,7 @@ void main(void) {
 }
 ```
 
-# Using: Bit-specific Addressing
+# Adding: Bit-specific Addressing
 ```c
 // PortF Bit-specific Address: (7|200, 6|100, 5|80, 4|40, 3|20, 2|10, 1|08, 0|04)
 #define LED_B                   (*((volatile unsigned long *)0x40025010))
@@ -66,4 +68,39 @@ while(1){
    delay(param);
 }
 ```
-# Using: Inputs (SW1 & SW2)
+# Adding: Inputs (SW1 & SW2)
+Add the register definitions below to the ones in the begining of this wiki.
+```c
+// PortF Input configuration registers
+#define GPIO_PORTF_PUR_R        (*((volatile unsigned long *)0x40025510))
+#define GPIO_PORTF_PDR_R        (*((volatile unsigned long *)0x40025514))
+
+// PortF Unlock registers (Only needed for PF0 PD7)
+#define GPIO_PORTF_LOCK_R       (*((volatile unsigned long *)0x40025520))
+#define GPIO_PORTF_CR_R         (*((volatile unsigned long *)0x40025524))
+
+// PortF Bit-specific Address
+#define SW1                     (*((volatile unsigned long *)0x40025040))
+#define SW2                     (*((volatile unsigned long *)0x40025004))
+```
+
+The Initialization routine is as follows...
+```c
+// Initialize PortF Input (SW1 & SW2)
+void initPortF_in(void){
+
+    //UNLOCK PF0
+    GPIO_PORTF_LOCK_R        =      0x4C4F434B;
+    GPIO_PORTF_CR_R         |=      0x01;
+
+    // GPIO Digital Control
+    GPIO_PORTF_DEN_R        |=      0x11;
+    GPIO_PORTF_DIR_R        &=      ~0x11;
+    GPIO_PORTF_PUR_R        |=       0x11;
+
+    // GPIO Alternate function control
+    GPIO_PORTF_AMSEL_R       =      0;
+    GPIO_PORTF_AFSEL_R      &=      ~0x11;
+    GPIO_PORTF_PCTL_R       &=      ~0x000F000F;
+}
+```
