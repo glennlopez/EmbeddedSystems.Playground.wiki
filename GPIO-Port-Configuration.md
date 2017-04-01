@@ -65,6 +65,17 @@ while(1){
    LED_G ^= ON;
    delay(param);
 }
+
+// Busy-wait delay 
+void delay(unsigned int param){ unsigned int i, j;
+
+    for(j = 0; j < param; j++){
+        for(i = 0; i < 15; i++){
+            // do nothing
+        }
+    }
+}
+
 ```
 # Adding: Inputs (SW1 & SW2)
 Add the register definitions below to the ones in the begining of this wiki.
