@@ -49,6 +49,16 @@ void main(void) {
     }
 	
 }
+
+// Busy-wait delay 
+void delay(unsigned int param){ unsigned int i, j;
+
+    for(j = 0; j < param; j++){
+        for(i = 0; i < 15; i++){
+            // do nothing
+        }
+    }
+}
 ```
 
 # Adding: Bit-specific Addressing
@@ -66,15 +76,6 @@ while(1){
    delay(param);
 }
 
-// Busy-wait delay 
-void delay(unsigned int param){ unsigned int i, j;
-
-    for(j = 0; j < param; j++){
-        for(i = 0; i < 15; i++){
-            // do nothing
-        }
-    }
-}
 
 ```
 # Adding: Inputs (SW1 & SW2)
