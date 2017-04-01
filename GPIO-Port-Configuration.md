@@ -16,7 +16,7 @@
 
 // Prototypes
 void initPortF(void);
-void delay(int param);
+void delay(unsigned int param);
 ```
 
 # Port Initialization
