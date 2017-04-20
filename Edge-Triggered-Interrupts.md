@@ -31,26 +31,26 @@
 ```
 **Core Peripherals Base Address:** 0xE000.E000
  * Nested Vectored Interrupt Controller Registers (pg 132)
-  * **EN0:** 0x100 - Interrupt 0-31 Set Enable
-  * **PRI7:** 0x41C - Interrupt 28-31 Priority
+   * **EN0:** 0x100 - Interrupt 0-31 Set Enable
+   * **PRI7:** 0x41C - Interrupt 28-31 Priority
 
 **GPIO PORTF (APB) Base Address:** 0x4002.5000
  * Port Configuration Offsets (pg 657)
-  * **GPIODIR:** 0x400 - Direction
-  * **GPIOAFSEL:** 0x420 - Alternate Function Select
-  * **GPIOPUR:** 0x510 - Pull-Up Select
-  * **GPIOPDR:** 0x514 - Pull-Down Select
-  * **GPIODEN:** 0x51C - Digital Enable
-  * **GPIOAMSEL:** 0x528 - Analog Mode Select
-  * **GPIOPCTL:** 0x52C - Port Control
+   * **GPIODIR:** 0x400 - Direction
+   * **GPIOAFSEL:** 0x420 - Alternate Function Select
+   * **GPIOPUR:** 0x510 - Pull-Up Select
+   * **GPIOPDR:** 0x514 - Pull-Down Select
+   * **GPIODEN:** 0x51C - Digital Enable
+   * **GPIOAMSEL:** 0x528 - Analog Mode Select
+   * **GPIOPCTL:** 0x52C - Port Control
 
  * Edge Triggering Offsets (pg 657)
-  * **GPIOIS:** 0x404 - Interrupt Sense
-  * **GPIOIBE:** 0x408 - Interrupt Both Edges
-  * **GPIOIEV:** 0x40C - Interrupt Event
-  * **GPIOIM:** 0x410 - Interrupt Mask
-  * **GPIORIS:** 0x414 - Raw Interrupt Status
-  * **GPIOICR:** 0x41C - Interrupt Clear
+   * **GPIOIS:** 0x404 - Interrupt Sense
+   * **GPIOIBE:** 0x408 - Interrupt Both Edges
+   * **GPIOIEV:** 0x40C - Interrupt Event
+   * **GPIOIM:** 0x410 - Interrupt Mask
+   * **GPIORIS:** 0x414 - Raw Interrupt Status
+   * **GPIOICR:** 0x41C - Interrupt Clear
 
 **System Control Registers Base Address:** 0x400F.E000
 
