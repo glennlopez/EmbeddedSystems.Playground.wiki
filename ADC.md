@@ -111,7 +111,27 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
     * ```ADC0_SSPRI_R = 0x0123;```
 ![PIC]()
 
-* **Step 9:**  Before configuring the sequencer, we need to disable it. To disable sequencer 3, we write a 0 to bit 3 (ASEN3) in the ADC_ACTSS_R register. Disabling the sequencer during programming prevents erroneous execution if a trigger event were to occur during the configuration process.
+* **Step 9:** Before configuring the sequencer, we need to disable it. To disable sequencer 3, we write a 0 to bit 3 (ASEN3) in the ADC_ACTSS_R register. Disabling the sequencer during programming prevents erroneous execution if a trigger event were to occur during the configuration process.
     * 
-    * ``` ADC0_ACTSS_R &= ~0x0008;```
+    * ```ADC0_ACTSS_R &= ~0x0008;```
+![PIC]()
+
+* **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register. For this example, we write a 0000 to bits 15–12 (EM3) specifying software start mode for sequencer 3.
+    * 
+    * ```ADC0_EMUX_R &= ~0xF000;```
+![PIC]()
+
+* **Step 11:** Configure the corresponding input source in the ADCSSMUXn register. In this example, we write the channel number to bits 3–0 in the ADC_SSMUX3_R register. In this example, we sample channel 1, which is PE2.
+    * 
+    * ```ADC0_SSMUX3_R = (ADC0_SSMUX3_R&0xFFFFFFF0)+1;```
+![PIC]()
+
+* **Step 12:** Configure the sample control bits in the corresponding nibble in the ADC0SSCTLn register. When programming the last nibble, ensure that the END bit is set. Failure to set the END bit causes unpredictable behavior. Sequencer 3 has only one sample, so we write a 0110 to the ADC_SSCTL3_R register. Bit 3 is the TS0 bit, which we clear because we are not measuring temperature. Bit 2 is the IE0 bit, which we set because we want to the RIS bit to be set when the sample is complete. Bit 1 is the END0 bit, which is set because this is the last (and only) sample in the sequence. Bit 0 is the D0 bit, which we clear because we do not wish to use differential mode.
+    * 
+    * ```ADC0_SSCTL3_R = 0x0006;```
+![PIC]()
+
+* **Step 13:** We enable the sample sequencer logic by writing a 1 to the corresponding ASENn. To enable sequencer 3, we write a 1 to bit 3 (ASEN3) in the ADC_ACTSS_R register.
+    * 
+    * ```ADC0_ACTSS_R |= 0x0008;```
 ![PIC]()
