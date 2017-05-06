@@ -69,11 +69,11 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
   ADC0_ACTSS_R |= 0x0008;         // 13) enable sample sequencer 3
 }
 ```
->The code above will perform the following steps to configure the ADC for software start on one channel. The code shows specific details for sampling PE2, which is channel 1. The function ADC0_InSeq3 below will sample PE2 using software start and use busy-wait synchronization to wait for completion.
+>The code above will perform the following steps to configure the ADC for software start on one channel. The code shows specific details for sampling **PE2**, which is **channel 1**. The function ADC0_InSeq3 below will sample PE2 using software start and use busy-wait synchronization to wait for completion.
 
 * **Step 1:** We enable the port clock for the pin that we will be using for the ADC input.
-    * Set bit 4 to enable the clock for that Port
-    * ```SYSCTL_RCGC0_R |= 0x00010000;```
+    * Set bit 4 in RCGC2 to enable the clock for PortE
+    * ```SYSCTL_RCGC2_R |= 0x00000010;```
 ![PIC](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
 
 * **Step 2:** Make that pin an input by writing zero to the DIR register.
@@ -100,12 +100,8 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 
 
 
-
-
-
-
 * **Step 6:** We enable the ADC clock by setting bit 16 of the SYSCTL_RCGC0_R register.
-    * 
+    *  
     * ```SYSCTL_RCGC0_R |= 0x00010000;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/RCGC0.png?raw=true)
 
