@@ -1,3 +1,5 @@
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/ADCMODULEBLOCKDIAGRAM.png?raw=true)
+
 # ADC Initialization Registers
 
 ```c
@@ -149,3 +151,17 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
     * 
     * ```ADC0_ACTSS_R |= 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ACTSS.png?raw=true)
+
+# ADC Sample Capture Registers
+
+```c
+// ADC Registers: ADC0 base address 0x4003.8000	| ADC1 base address 0x4003.9000
+#define ADC0_PSSI_R             (*((volatile unsigned long *)0x40038028))
+#define ADC0_RIS_R              (*((volatile unsigned long *)0x40038004))
+#define ADC0_ISC_R              (*((volatile unsigned long *)0x4003800C))
+#define ADC0_SSFIFO3_R          (*((volatile unsigned long *)0x400380A8))
+```
+**Analog-to-Digital Converter (ADC) base address:** ADC0 0x4003.800 & ADC1 0x4003.900
+* Port Configuration Offsets (pg 815)
+  * **ADCPSSI:** 0x028 - ADC Processor Sample Sequence Initiate (pg 842)
+  * **ADCRIS:** 0x004 - ADC Raw Interrupt Status (pg 820)
