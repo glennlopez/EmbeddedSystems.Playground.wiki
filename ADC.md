@@ -23,17 +23,16 @@
 **System Control Registers Base Address:** 0x400F.E000
 
  * System Control Legacy Registers (pg 234)
-  * **RCGC0:** 0x100 (pg 454)
-  * **RCGC2:** 0x108 (pg 462)
+   * **RCGC0:** 0x100 (pg 454)
+   * **RCGC2:** 0x108 (pg 462)
 
 
 **GPIO PORTE (APB) Base Address:** address 0x4002.4000
 * Port Configuration Offsets (pg 657)
-
- * **GPIODIR:** 0x400 - Direction (pg 660)
- * **GPIOAFSEL:** 0x420 - Alternate Function Select (pg 668)
- * **GPIODEN:** 0x51C - Digital Enable (pg 679)
- * **GPIOAMSEL:** 0x528 - Analog Mode Select (pg 684)
+  * **GPIODIR:** 0x400 - Direction (pg 660)
+  * **GPIOAFSEL:** 0x420 - Alternate Function Select (pg 668)
+  * **GPIODEN:** 0x51C - Digital Enable (pg 679)
+  * **GPIOAMSEL:** 0x528 - Analog Mode Select (pg 684)
 
 
 
