@@ -167,3 +167,26 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
   * **ADCRIS:** 0x004 - ADC Raw Interrupt Status (pg 820)
   * **ADCISC:** 0x00C - ADC Interrupt Status and Clear (pg 825)
   * **ADCSSFIFO3:** 0x0A8 - ADC Sample Sequence Result FIFO 3 (pg 857)
+
+# ADC Sample Capture Routine
+
+```c
+unsigned long ADC0_InSeq3(void){  unsigned long result;
+
+  ADC0_PSSI_R = 0x0008;            // 1) initiate SS3
+  while((ADC0_RIS_R&0x08)==0){};   // 2) wait for conversion done
+  result = ADC0_SSFIFO3_R&0xFFF;   // 3) read result
+  ADC0_ISC_R = 0x0008;             // 4) acknowledge completion
+  return result;
+
+}
+```
+* **Step 1:** Initiate SS3
+    * Clear bit 2 to make that port pin an input data direction
+    * ```ADC0_PSSI_R = 0x0008;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCPSSI.png?raw=true)
+
+* **Step 2:** Wait for conversion done
+    *
+    * ``` while((ADC0_RIS_R&0x08)==0){}; ```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCRIS.png?raw=true)
