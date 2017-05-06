@@ -13,6 +13,11 @@
 
 // ADC Registers: ADC0 base address 0x4003.8000	| ADC1 base address 0x4003.9000
 #define ADC0_SSPRI_R            (*((volatile unsigned long *)0x40038020))
+#define ADC0_ACTSS_R            (*((volatile unsigned long *)0x40038000))
+#define ADC0_EMUX_R             (*((volatile unsigned long *)0x40038014))
+#define ADC0_SSMUX3_R           (*((volatile unsigned long *)0x400380A0))
+#define ADC0_SSCTL3_R           (*((volatile unsigned long *)0x400380A4))
+#define ADC0_ACTSS_R            (*((volatile unsigned long *)0x40038000))
 ```
 
 
