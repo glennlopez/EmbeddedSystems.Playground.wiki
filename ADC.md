@@ -95,3 +95,23 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
     * Set bit 2 to enable the analog function
     * ```GPIO_PORTE_AMSEL_R |= 0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true)
+
+* **Step 6:** We enable the ADC clock by setting bit 16 of the SYSCTL_RCGC0_R register.
+    * 
+    * ```SYSCTL_RCGC0_R |= 0x00010000;```
+![PIC]()
+
+* **Step 7:** Bits 8 and 9 of the SYSCTL_RCGC0_R register specify the maximum sampling rate of the ADC. In this example, we will sample slower than 125 kHz, so the maximum sampling rate is set at 125 kHz. This will require less power and produce a longer sampling time, creating a more accurate conversion.
+    * 
+    * ```SYSCTL_RCGC0_R &= ~0x00000300;```
+![PIC]()
+
+* **Step 8:** We will set the priority of each of the four sequencers. In this case, we are using just one sequencer, so the priorities are irrelevant, except for the fact that no two sequencers should have the same priority.
+    * 
+    * ```ADC0_SSPRI_R = 0x0123;```
+![PIC]()
+
+* **Step 9:**  Before configuring the sequencer, we need to disable it. To disable sequencer 3, we write a 0 to bit 3 (ASEN3) in the ADC_ACTSS_R register. Disabling the sequencer during programming prevents erroneous execution if a trigger event were to occur during the configuration process.
+    * 
+    * ``` ADC0_ACTSS_R &= ~0x0008;```
+![PIC]()
