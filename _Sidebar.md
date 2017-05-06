@@ -6,6 +6,7 @@
 * [Port Configuration](https://training.ti.com/tm4c123g-launchpad-workshop-series-3-15-tivaware-initialization-and-gpio?cu=12299)
    * [GPIO](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/GPIO-Port-Configuration)
    * [UART](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/UART)
+   * [ADC] (https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/ADC)
 
 * Clock Configuration
    * [Systick](https://github.com/glennlopez/EmbeddedSystems.Playground/wiki/SysTick)
