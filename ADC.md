@@ -1,4 +1,4 @@
-# ADC initialization Routine
+# ADC Initialization Routine
 
 ```c
 // Run Mode Clock Gating Control: base address 0x400F.E000
@@ -27,13 +27,18 @@
    * **RCGC2:** 0x108 (pg 462)
 
 
-**GPIO PORTE (APB) Base Address:** address 0x4002.4000
+**GPIO PORTE (APB) Base Address:** 0x4002.4000
 * Port Configuration Offsets (pg 657)
   * **GPIODIR:** 0x400 - Direction (pg 660)
   * **GPIOAFSEL:** 0x420 - Alternate Function Select (pg 668)
   * **GPIODEN:** 0x51C - Digital Enable (pg 679)
   * **GPIOAMSEL:** 0x528 - Analog Mode Select (pg 684)
 
+
+**Analog-to-Digital Converter (ADC) base address:** ADC0 0x4003.800 & ADC1 0x4003.900
+* Port Configuration Offsets (pg 657)
+  * **GPIODIR:** 0x400 - Direction (pg 660)
+  * **GPIOAFSEL:** 0x420 - Alternate Function Sele
 
 
 
