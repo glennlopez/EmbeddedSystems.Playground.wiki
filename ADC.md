@@ -69,3 +69,6 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
   ADC0_ACTSS_R |= 0x0008;         // 13) enable sample sequencer 3
 }
 ```
+
+* Step 1: 
+  We enable the port clock for the pin that we will be using for the ADC input.
