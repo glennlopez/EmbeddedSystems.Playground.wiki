@@ -37,9 +37,8 @@
 
 **Analog-to-Digital Converter (ADC) base address:** ADC0 0x4003.800 & ADC1 0x4003.900
 * Port Configuration Offsets (pg 657)
-  * **GPIODIR:** 0x400 - Direction (pg 660)
-  * **GPIOAFSEL:** 0x420 - Alternate Function Sele
-
+  * **ADCSSPRI:** 0x020 - ADC Sample Sequencer Priority (pg 838)
+  * **ADCACTSS:** 0x000 - ADC Sample Sequencer Priority (pg 818)
 
 
 ```c
