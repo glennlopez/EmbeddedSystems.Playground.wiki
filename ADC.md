@@ -79,3 +79,8 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
     * Clear bit 2 to make PE2 an input data direction
     * ```GPIO_PORTE_DIR_R &= ~0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDIR.png?raw=true)
+
+* **Step 3:** Enable the alternative function on that pin by writing one to the AFSEL register.
+    * 
+    * ```GPIO_PORTE_AFSEL_R |= 0x04;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioAFSEL.png?raw=true)
