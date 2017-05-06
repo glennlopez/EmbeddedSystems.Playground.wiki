@@ -76,6 +76,6 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ![PIC](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
 
 * **Step 2:** Make that pin an input by writing zero to the DIR register.
-    * Set bit 4 to enable the clock for PortE
-    * ```SYSCTL_RCGC0_R |= 0x00010000;```
+    * Clear bit 2 to make PE2 an input data direction
+    * ```GPIO_PORTE_DIR_R &= ~0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDIR.png?raw=true)
