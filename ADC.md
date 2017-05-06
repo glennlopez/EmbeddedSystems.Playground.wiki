@@ -94,4 +94,4 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 * **Step 5:** Enable the analog function on that pin by writing one to the AMSEL register.
     * Set bit 2 to enable the analog function
     * ```GPIO_PORTE_AMSEL_R |= 0x04;```
-![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioAMSEL.png?raw=true)
