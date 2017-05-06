@@ -165,3 +165,5 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 * Port Configuration Offsets (pg 815)
   * **ADCPSSI:** 0x028 - ADC Processor Sample Sequence Initiate (pg 842)
   * **ADCRIS:** 0x004 - ADC Raw Interrupt Status (pg 820)
+  * **ADCISC:** 0x00C - ADC Interrupt Status and Clear (pg 825)
+  * **ADCSSFIFO3:** 0x0A8 - ADC Sample Sequence Result FIFO 3 (pg 857)
