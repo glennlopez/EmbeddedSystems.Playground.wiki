@@ -45,7 +45,7 @@
 
 
 
-
+# ADC Initialization Routine
 
 ```c
 void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
