@@ -69,6 +69,7 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
   ADC0_ACTSS_R |= 0x0008;         // 13) enable sample sequencer 3
 }
 ```
+>The code above will perform the following steps to configure the ADC for software start on one channel. The code shows specific details for sampling PE2, which is channel 1. The function ADC0_InSeq3 below will sample PE2 using software start and use busy-wait synchronization to wait for completion.
 
 * **Step 1:** We enable the port clock for the pin that we will be using for the ADC input.
     * Set bit 4 to enable the clock for that Port
@@ -81,11 +82,16 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDIR.png?raw=true)
 
 * **Step 3:** Enable the alternative function on that pin by writing one to the AFSEL register.
-    * Set bit 2 to enable the alternative function for port pin.
+    * Set bit 2 to enable the alternative function 
     * ```GPIO_PORTE_AFSEL_R |= 0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioAFSEL.png?raw=true)
 
 * **Step 4:** Disable the digital function on that pin by writing zero to the DEN register.
-    * Set bit 2 to enable the alternative function for port pin.
-    * ```GPIO_PORTE_AFSEL_R |= 0x04;```
+    * Clear bit 2 to disable the digital function 
+    * ```GPIO_PORTE_DEN_R &= ~0x04;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
+
+* **Step 5:** Enable the analog function on that pin by writing one to the AMSEL register.
+    * Set bit 2 to enable the analog function
+    * ```GPIO_PORTE_AMSEL_R |= 0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
