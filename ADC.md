@@ -70,5 +70,5 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 }
 ```
 
-* Step 1: 
-  We enable the port clock for the pin that we will be using for the ADC input.
+* **Step 1:** We enable the port clock for the pin that we will be using for the ADC input.
+![RCGC2](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
