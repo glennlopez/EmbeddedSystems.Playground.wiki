@@ -1,3 +1,22 @@
+# ADC initialisation routine Address
+
+```c
+// GPIO PortE Registers: (APB) base address 0x4002.4000
+#define GPIO_PORTE_DIR_R        (*((volatile unsigned long *)0x40024400))
+#define GPIO_PORTE_AFSEL_R      (*((volatile unsigned long *)0x40024420))
+#define GPIO_PORTE_DEN_R        (*((volatile unsigned long *)0x4002451C))
+#define GPIO_PORTE_AMSEL_R      (*((volatile unsigned long *)0x40024528))
+	
+// Clock Gating Register
+#define SYSCTL_RCGC2_R          (*((volatile unsigned long *)0x400FE108))
+```
+
+
+
+
+
+
+
 **SysTick** can be used to create periodic interrupts. Periodic interrupts are useful for data acquisition systems, low-bandwidth devices where real-time response is not necessary, when we wish to perform I/O functions in the background, or when we cannot generate interrupts directly.
 
 >The example on this page illustrates how you can use a SysTick periodic interrupt to produce a square wave on PF2 (on for 1ms, and off for 1ms). A breakdown of the registers used in the example is listed below.
