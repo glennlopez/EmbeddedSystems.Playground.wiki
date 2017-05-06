@@ -1,4 +1,4 @@
-# ADC Initialization Routine
+# ADC Initialization Registers
 
 ```c
 // Run Mode Clock Gating Control: base address 0x400F.E000
@@ -38,7 +38,18 @@
 **Analog-to-Digital Converter (ADC) base address:** ADC0 0x4003.800 & ADC1 0x4003.900
 * Port Configuration Offsets (pg 657)
   * **ADCSSPRI:** 0x020 - ADC Sample Sequencer Priority (pg 838)
+  * **ADCACTSS:** 0x000 - ADC Active Sample Sequencer (pg 818)
+  * **EMUX:** 0x014 - ADC Event Multiplexer Select (pg 830)
+  * **ADCACTSS:** 0x0A0 - ADC Sample Sequence Input Multiplexer Select 3 (pg 872)
+
   * **ADCACTSS:** 0x000 - ADC Sample Sequencer Priority (pg 818)
+
+  * **ADCACTSS:** 0x000 - ADC Sample Sequencer Priority (pg 818)
+
+  * **ADCACTSS:** 0x000 - ADC Sample Sequencer Priority (pg 818)
+
+
+
 
 
 ```c
