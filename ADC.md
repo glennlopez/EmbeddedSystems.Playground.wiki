@@ -117,25 +117,33 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSPRI.png?raw=true)
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SS3.png?raw=true)
 
-* **Step 9:** Before configuring the sequencer, we need to disable it. Disabling the sequencer during programming prevents erroneous execution if a trigger event were to occur during the configuration process.
-    * To disable **sequencer 3**, we write a 0 to bit 3 (ASEN3) in the ADC_ACTSS_R register.
+* **Step 9:** Before configuring the **sample sequencer**, we need to disable it. Disabling the sequencer during programming prevents erroneous execution if a trigger event were to occur during the configuration process.
+    * To disable **sample sequencer 3**, we write a 0 to bit 3 (ASEN3) in the ADC_ACTSS_R register.
     * ```ADC0_ACTSS_R &= ~0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ACTSS.png?raw=true)
 
-* **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register. For this example, we write a 0000 to bits 15–12 (EM3) specifying software start mode for sequencer 3.
-    * 
+* **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register. 
+    * For this example, we clear bits 15–12 (EM3) specifying **software start mode** for sequencer 3.
     * ```ADC0_EMUX_R &= ~0xF000;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/EMUX.png?raw=true)
 
-* **Step 11:** Configure the corresponding input source in the ADCSSMUXn register. In this example, we write the channel number to bits 3–0 in the ADC_SSMUX3_R register. In this example, we sample channel 1, which is PE2.
-    * 
+* **Step 11:** Configure the corresponding **input source** in the ADCSSMUXn register. In this example, we write the channel number to bits 3–0 in the ADC_SSMUX3_R register. In this example, we sample channel 1, which is PE2.
+    * There are 12 channels (0-11) to choose from. In this example we set SSMUX3 to 0x01 to use **AIN1 (wired to PE2)**
     * ```ADC0_SSMUX3_R = (ADC0_SSMUX3_R&0xFFFFFFF0)+1;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSMUX3.png?raw=true)
 
-* **Step 12:** Configure the sample control bits in the corresponding nibble in the ADC0SSCTLn register. When programming the last nibble, ensure that the END bit is set. Failure to set the END bit causes unpredictable behavior. Sequencer 3 has only one sample, so we write a 0110 to the ADC_SSCTL3_R register. Bit 3 is the TS0 bit, which we clear because we are not measuring temperature. Bit 2 is the IE0 bit, which we set because we want to the RIS bit to be set when the sample is complete. Bit 1 is the END0 bit, which is set because this is the last (and only) sample in the sequence. Bit 0 is the D0 bit, which we clear because we do not wish to use differential mode.
-    * 
+* **Step 12:** Configure the sample control bits in the corresponding nibble in the ADC0SSCTLn register. When programming the last nibble, ensure that the END bit is set. Failure to set the END bit causes unpredictable behavior.
+    * Sequencer 3 has only one sample, so we write a 0110 to the ADC_SSCTL3_R register. 
+    * Bit 3 is the TS0 bit, which we clear because we are not measuring temperature.
+    * Bit 2 is the **IE0** bit, which we set because we want to the RIS bit to be set when the sample is complete.
+    * Bit 1 is the END0 bit, which is set because this is the last (and only) sample in the sequence.
+    * Bit 0 is the D0 bit, which we clear because we do not wish to use differential mode. 
     * ```ADC0_SSCTL3_R = 0x0006;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSCTL3.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/TS0.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/IE0.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/END0.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/D0.png?raw=true)
 
 * **Step 13:** We enable the sample sequencer logic by writing a 1 to the corresponding ASENn. To enable sequencer 3, we write a 1 to bit 3 (ASEN3) in the ADC_ACTSS_R register.
     * 
