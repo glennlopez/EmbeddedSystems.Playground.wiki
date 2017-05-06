@@ -71,16 +71,21 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ```
 
 * **Step 1:** We enable the port clock for the pin that we will be using for the ADC input.
-    * Set bit 4 to enable the clock for PortE
+    * Set bit 4 to enable the clock for that Port
     * ```SYSCTL_RCGC0_R |= 0x00010000;```
 ![PIC](https://raw.githubusercontent.com/glennlopez/EmbeddedSystems.Playground/master/05%20-%20WikiAssets/RCGC2.png)
 
 * **Step 2:** Make that pin an input by writing zero to the DIR register.
-    * Clear bit 2 to make PE2 an input data direction
+    * Clear bit 2 to make that port pin an input data direction
     * ```GPIO_PORTE_DIR_R &= ~0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDIR.png?raw=true)
 
 * **Step 3:** Enable the alternative function on that pin by writing one to the AFSEL register.
-    * 
+    * Set bit 2 to enable the alternative function for port pin.
     * ```GPIO_PORTE_AFSEL_R |= 0x04;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioAFSEL.png?raw=true)
+
+* **Step 4:** Disable the digital function on that pin by writing zero to the DEN register.
+    * Set bit 2 to enable the alternative function for port pin.
+    * ```GPIO_PORTE_AFSEL_R |= 0x04;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/gpioDEN.png?raw=true)
