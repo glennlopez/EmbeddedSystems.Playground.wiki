@@ -184,7 +184,8 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
 > The function ADC0_InSeq3 samples PE2 using software start, and use busy-wait synchronization to wait for completion.
 
 * **Step 1:** Initiate SS3
-    * 
+    * The ADCPSSI provides a mechanism for our software to initiate sampling in the sample sequencer.
+    * To begin sampling on the Sample Sequencer 3 (SS3) we set bit 3 in the ADCPSSI register.
     * ```ADC0_PSSI_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCPSSI.png?raw=true)
 
