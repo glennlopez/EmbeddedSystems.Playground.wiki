@@ -196,7 +196,7 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
 * **Step 3:** read results
     *
     * ```result = ADC0_SSFIFO3_R&0xFFF;```
-![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSFIFO3.png?raw=true)
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCSSFIFO3.png?raw=true)
 
 * **Step 4:** acknowledge completion
     *
