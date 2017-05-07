@@ -1,9 +1,5 @@
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/ADCMODULEBLOCKDIAGRAM.png?raw=true)
 
->**Advantage of Sample Sequencer:** Sequencers allow you to use the same ADC for multiple projects on same chip
-Each task/project has a sequencer and you assign channels to it. In one command you same all channels for that sequencer.
-This ADC also handles charge cap and SAR conversion) Another feature of sequencer is DMA
-Timer triggers sequencer (setting the sampling rate), sequencer samples the set of channels (from 1 to 8 channels), when done it triggers DMA, DMA puts results in memory, This automatically fills memory with samples from arbitrary set of channels at an arbitrary rate
 
 # ADC Initialization Registers
 
@@ -120,6 +116,8 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/MAXADC0SPD.png?raw=true)
 
 * **Step 8:** We will set the priority of each of the four sequencers. In this example, **we are using just one sequencer**, so the priorities are irrelevant.
+>**Advantage of Sample Sequencer:** Sequencers allow you to use the same ADC for multiple projects on same chip
+Each task/project has a sequencer and you assign channels to it. 
     * The ADCSSPRI register is used for setting the priority for the sample sequencer.
     * Make bits 13 and 12 in the SSPRI register 0 to set the to the highest priority
     * ```ADC0_SSPRI_R = 0x0123;```
