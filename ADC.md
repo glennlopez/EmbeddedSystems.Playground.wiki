@@ -103,6 +103,7 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 
 
 * **Step 6:** We enable the ADC clock by setting bit 16 of the SYSCTL_RCGC0_R register.
+    * The RCGC0 register is used for controlling the ADC peripheral clock.
     * Set bit 16 in RCGC0 register to enable the clock for ADC0 
     * ```SYSCTL_RCGC0_R |= 0x00010000;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/RCGC0.png?raw=true)
@@ -114,6 +115,7 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/MAXADC0SPD.png?raw=true)
 
 * **Step 8:** We will set the priority of each of the four sequencers. In this example, **we are using just one sequencer**, so the priorities are irrelevant.
+    * The ADCSSPRI register is used for setting the priority for the sample sequencer.
     * Make bits 13 and 12 in the SSPRI register 0 to set the to the highest priority
     * ```ADC0_SSPRI_R = 0x0123;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSPRI.png?raw=true)
