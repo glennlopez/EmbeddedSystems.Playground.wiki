@@ -184,7 +184,7 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
 > The function ADC0_InSeq3 samples PE2 using software start, and use busy-wait synchronization to wait for completion.
 
 * **Step 1:** Initiate SS3
-    * Clear bit 2 to make that port pin an input data direction
+    * 
     * ```ADC0_PSSI_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCPSSI.png?raw=true)
 
@@ -192,3 +192,13 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
     *
     * ``` while((ADC0_RIS_R&0x08)==0){}; ```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCRIS.png?raw=true)
+
+* **Step 3:** read results
+    *
+    * ```result = ADC0_SSFIFO3_R&0xFFF;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/SSFIFO3.png?raw=true)
+
+* **Step 4:** acknowledge completion
+    *
+    * ```result = ADC0_ISC_R = 0x0008;```
+![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCISC.png?raw=true)
