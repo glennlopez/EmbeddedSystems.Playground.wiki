@@ -216,3 +216,32 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
     * To acknowledge the RIS (clear the RIS flag) we write a 1 to the corresponding bit in the ADCISC bit 3 (**IN3**) 
     * ```ADC0_ISC_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCISC.png?raw=true)
+
+# Main Function - Capturing a sample
+
+```c
+int main(void){unsigned long volatile delay;
+	
+  PLL_Init();                           // 80 MHz
+  ADC0_InitSWTriggerSeq3_Ch1();         // ADC initialization PE2/AIN1
+  SYSCTL_RCGC2_R |= SYSCTL_RCGC2_GPIOF; // activate port F
+  delay = SYSCTL_RCGC2_R;
+  GPIO_PORTF_DIR_R |= 0x04;             // make PF2 out (built-in LED)
+  GPIO_PORTF_AFSEL_R &= ~0x04;          // disable alt funct on PF2
+  GPIO_PORTF_DEN_R |= 0x04;             // enable digital I/O on PF2
+                                        // configure PF2 as GPIO
+  GPIO_PORTF_PCTL_R = (GPIO_PORTF_PCTL_R&0xFFFFF0FF)+0x00000000;
+  GPIO_PORTF_AMSEL_R = 0;               // disable analog functionality on PF
+	
+	
+  while(1){
+    GPIO_PORTF_DATA_R |= 0x04;          // profile
+    ADCvalue = ADC0_InSeq3();
+    GPIO_PORTF_DATA_R &= ~0x04;
+    for(delay=0; delay<100000; delay++){};
+  }
+}
+
+```
+The program above is a simple way to test if you have configured your ADC right as per the step by step instructions given in this wiki entry.
+   * ```ADCvalue = ADC0_InSeq3();``` capture the input and store the value to ADCvalue
