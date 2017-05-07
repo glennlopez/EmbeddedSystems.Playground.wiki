@@ -1,5 +1,10 @@
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/raw/master/05%20-%20WikiAssets/ADCMODULEBLOCKDIAGRAM.png?raw=true)
 
+>**Advantage of Sample Sequencer:** Sequencers allow you to use the same ADC for multiple projects on same chip
+Each task/project has a sequencer and you assign channels to it. In one command you same all channels for that sequencer.
+This ADC also handles charge cap and SAR conversion) Another feature of sequencer is DMA
+Timer triggers sequencer (setting the sampling rate), sequencer samples the set of channels (from 1 to 8 channels), when done it triggers DMA, DMA puts results in memory, This automatically fills memory with samples from arbitrary set of channels at an arbitrary rate
+
 # ADC Initialization Registers
 
 ```c
