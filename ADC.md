@@ -189,18 +189,20 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
     * ```ADC0_PSSI_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCPSSI.png?raw=true)
 
-* **Step 2:** Wait for conversion done
+* **Step 2:** Wait for conversion
     * Bit 3 of the ADCRIS register (INR3) shows the Raw Interrupt Status of the Sample Sequencer 3.
-    * INR3 is polled to check if an interrupt has occurred yet (0 = an interrupt has not occurred). A while loop is used as a busy-wait synchronisation. Once the INR3 is 1 it will exit out of the while loop and move to the next instruction. 
+    * **INR3** is polled to check if an interrupt has occurred yet (0 = an interrupt has not occurred). A while loop is used as a busy-wait synchronisation. Once the INR3 is 1 it will exit out of the while loop and move to the next instruction. 
     * ``` while((ADC0_RIS_R&0x08)==0){}; ```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCRIS.png?raw=true)
 
 * **Step 3:** read results
-    *
+    * ADCSSFIFO will return **conversion result data** that was sampled from bits 0 to 11 (12 bits) until the FIFO is empty
+    * Simply store the ADCSSFIFO data into a variable for analysis.
     * ```result = ADC0_SSFIFO3_R&0xFFF;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCSSFIFO3.png?raw=true)
 
 * **Step 4:** acknowledge completion
-    *
+    * The ADCISC register provides a mechanism for clearing the sample sequencer interrupt condition. Sample sequencer interrupt is cleared by writing a 1 to the corresponding bit position.
+    * To acknowledge the RIS (clear the RIS flag) we write a 1 to the corresponding bit in the ADCISC bit 3 (**IN3**) 
     * ```result = ADC0_ISC_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCISC.png?raw=true)
