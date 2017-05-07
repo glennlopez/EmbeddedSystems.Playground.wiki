@@ -134,6 +134,8 @@ Each task/project has a sequencer and you assign channels to it.
 * **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register. We use EM3 to use SS3. 
     * ADCEMUX register **selects the event trigger** that initiates the sampling for each sample sequencer (SS). 
     * For this example, we clear bits 15–12 (EM3) specifying software start mode for **sequencer 3**.
+    * Clearing bits 15-12 makes the trigger be initiated by setting the SSn bit in the **ADCPSSI**
+register (which we will use in **ADC0_InSeq3** function below).
     * ```ADC0_EMUX_R &= ~0xF000;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/EMUX.png?raw=true)
 
