@@ -131,7 +131,7 @@ Each task/project has a sequencer and you assign channels to it.
     * ```ADC0_ACTSS_R &= ~0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ACTSS.png?raw=true)
 
-* **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register. We use EM3 to use SS3. 
+* **Step 10:** We configure the trigger event for the sample sequencer in the ADC_EMUX_R register.  
     * ADCEMUX register **selects the event trigger** that initiates the sampling for each sample sequencer (SS). 
     * For this example, we clear bits 15–12 (EM3) specifying software start mode for **sequencer 3**.
     * Clearing bits 15-12 makes the trigger be initiated by setting the SSn bit in the **ADCPSSI**
