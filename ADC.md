@@ -204,5 +204,5 @@ unsigned long ADC0_InSeq3(void){  unsigned long result;
 * **Step 4:** acknowledge completion
     * The ADCISC register provides a mechanism for clearing the sample sequencer interrupt condition. Sample sequencer interrupt is cleared by writing a 1 to the corresponding bit position.
     * To acknowledge the RIS (clear the RIS flag) we write a 1 to the corresponding bit in the ADCISC bit 3 (**IN3**) 
-    * ```result = ADC0_ISC_R = 0x0008;```
+    * ```ADC0_ISC_R = 0x0008;```
 ![PIC](https://github.com/glennlopez/EmbeddedSystems.Playground/blob/master/05%20-%20WikiAssets/ADCISC.png?raw=true)
