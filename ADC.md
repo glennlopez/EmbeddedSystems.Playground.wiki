@@ -118,6 +118,7 @@ void ADC0_InitSWTriggerSeq3_Ch1(void){ volatile unsigned long delay;
 * **Step 8:** We will set the priority of each of the four sequencers. In this example, **we are using just one sequencer**, so the priorities are irrelevant.
 >**Advantage of Sample Sequencer:** Sequencers allow you to use the same ADC for multiple projects on same chip
 Each task/project has a sequencer and you assign channels to it. 
+
     * The ADCSSPRI register is used for setting the priority for the sample sequencer.
     * Make bits 13 and 12 in the SSPRI register 0 to set the to the highest priority
     * ```ADC0_SSPRI_R = 0x0123;```
