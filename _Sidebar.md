@@ -1,4 +1,3 @@
-![](http://blog.marcio-pulcinelli.com/wp-content/uploads/2014/02/launchpad-tivac-01.jpg)
 **TM4C123G** [(datasheet)](http://www.ti.com/lit/ds/spms376e/spms376e.pdf)
 
 > TM4C123G is a 32bit MCU based on the ARM® Cortex®-M4F architecture. Make sure to read [C++ Support on TI Compilers](http://processors.wiki.ti.com/index.php/C%2B%2B_Support_in_TI_Compilers) if you plan on using C++ 
